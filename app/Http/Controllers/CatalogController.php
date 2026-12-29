@@ -19,12 +19,11 @@ class CatalogController extends Controller
     {
         $categories = Category::query()
             ->with(['products' => fn ($query) => $query->orderBy('id'), 'products.optionGroups.options'])
-            ->orderBy('position')
-            ->orderBy('id')
+            ->ordered()
             ->get();
 
         return Inertia::render('Catalog', [
-            'option_groups' => OptionGroup::query()->with('options')->orderBy('position')->orderBy('id')->get()->map(fn (OptionGroup $group) => [
+            'option_groups' => OptionGroup::query()->with('options')->ordered()->get()->map(fn (OptionGroup $group) => [
                 'id' => $group->public_id,
                 'name' => $group->name,
                 'min_select' => $group->min_select,

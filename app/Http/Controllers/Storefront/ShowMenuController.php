@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Storefront;
 
 use App\Models\Category;
 use App\Support\Money;
@@ -10,10 +10,10 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
-/** Public pages of the store in the subdomain. Props are listed one by one: these pages are open to anyone. */
-class MenuController extends StorefrontController
+/** Props are listed one by one: this page is open to anyone. */
+class ShowMenuController extends StorefrontController
 {
-    public function index(Request $request): Response
+    public function __invoke(Request $request): Response
     {
         $store = $this->currentStore($request);
         $minFee = $store->accepts_delivery ? $store->deliveryZones()->active()->min('fee_cents') : null;
@@ -36,32 +36,6 @@ class MenuController extends StorefrontController
                 'name' => $category->name,
                 'products' => $category->products->map($this->productProps(...)),
             ]),
-        ]);
-    }
-
-    public function product(Request $request, string $slug, string $product): Response
-    {
-        $store = $this->currentStore($request);
-        $found = $store->productsOnSale()
-            ->where('public_id', $product)
-            ->firstOrFail();
-
-        abort_unless($found->canBeOrdered(), 404);
-
-        return Inertia::render('Product', [
-            'store' => $this->storeProps($store),
-            'product' => $this->productProps($found),
-        ]);
-    }
-
-    /** The cart lives in the browser, so the page gets the whole catalog to check items and prices. */
-    public function cart(Request $request): Response
-    {
-        $store = $this->currentStore($request);
-
-        return Inertia::render('Cart', [
-            'store' => $this->storeProps($store),
-            'products' => $this->catalogProducts($store),
         ]);
     }
 }

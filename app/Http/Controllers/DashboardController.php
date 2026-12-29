@@ -20,7 +20,7 @@ class DashboardController extends Controller
     {
         $orders = Order::query()
             ->where(fn (Builder $query) => $query
-                ->whereNotIn('status', [OrderStatus::Completed, OrderStatus::Cancelled])
+                ->open()
                 ->orWhere(fn (Builder $query) => $query
                     ->where('status', OrderStatus::Completed)
                     ->whereHas('statusHistories', fn (Builder $history) => $history

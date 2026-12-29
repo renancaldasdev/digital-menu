@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 
 class Product extends Model
 {
@@ -59,6 +60,19 @@ class Product extends Model
     public function canBeOrdered(): bool
     {
         return $this->optionGroups->every(fn (OptionGroup $group) => $group->canBeFulfilled());
+    }
+
+    /**
+     * Same rule as canBeOrdered(), answered by the database. Change both together.
+     *
+     * @param  Builder<$this>  $query
+     */
+    public function scopeOrderable(Builder $query): void
+    {
+        $query->whereDoesntHave('optionGroups', fn (Builder $group) => $group
+            ->where(fn (Builder $group) => $group
+                ->whereColumn('min_select', '>', 'max_select')
+                ->orWhereHas('options', fn (Builder $option) => $option->active(), '<', DB::raw('option_groups.min_select'))));
     }
 
     /** @param Builder<$this> $query */

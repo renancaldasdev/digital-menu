@@ -1,17 +1,16 @@
 <script setup lang="ts">
 import { Head, router, useForm } from '@inertiajs/vue3';
 import { computed } from 'vue';
-import {
-    destroyZone,
-    update,
-    updateZone,
-} from '@/actions/App/Http/Controllers/DeliveryController';
 import CheckoutField from '@/components/CheckoutField.vue';
 import ConfirmDelete from '@/components/ConfirmDelete.vue';
 import ToggleSwitch from '@/components/ToggleSwitch.vue';
 import ZoneDialog from '@/components/ZoneDialog.vue';
 import { centsToInput, parseMoney } from '@/lib/cart';
-import { edit } from '@/routes/delivery';
+import { edit, update } from '@/routes/delivery';
+import {
+    destroy as destroyZone,
+    update as updateZone,
+} from '@/routes/delivery/zones';
 import type { PanelZone } from '@/types';
 
 defineOptions({

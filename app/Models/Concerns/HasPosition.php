@@ -23,6 +23,12 @@ trait HasPosition
         });
     }
 
+    /** @param Builder<$this> $query */
+    public function scopeOrdered(Builder $query): void
+    {
+        $query->orderBy('position')->orderBy('id');
+    }
+
     /** Only sets the attribute: save the model afterwards. */
     public function sendToEnd(): void
     {
@@ -33,7 +39,7 @@ trait HasPosition
     public function move(string $direction): void
     {
         DB::transaction(function () use ($direction) {
-            $ordered = $this->siblings()->orderBy('position')->orderBy('id')->lockForUpdate()->get()->values();
+            $ordered = $this->siblings()->ordered()->lockForUpdate()->get()->values();
             $from = $ordered->search(fn (Model $sibling) => $sibling->is($this));
             $to = $direction === 'up' ? $from - 1 : $from + 1;
 

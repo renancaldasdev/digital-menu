@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { useForm } from '@inertiajs/vue3';
-import { update } from '@/actions/App/Http/Controllers/OrderController';
 import CheckoutField from '@/components/CheckoutField.vue';
 import StatusChip from '@/components/StatusChip.vue';
 import { Button } from '@/components/ui/button';
@@ -14,6 +13,7 @@ import {
     DialogTitle,
     DialogTrigger,
 } from '@/components/ui/dialog';
+import { update } from '@/routes/orders';
 import type { OrderSummary } from '@/types';
 
 const props = defineProps<{ order: OrderSummary }>();

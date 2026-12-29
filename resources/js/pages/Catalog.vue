@@ -2,15 +2,15 @@
 import { Head, Link, router } from '@inertiajs/vue3';
 import { Plus } from '@lucide/vue';
 import { computed, ref } from 'vue';
-import * as CategoryController from '@/actions/App/Http/Controllers/CategoryController';
-import * as ProductController from '@/actions/App/Http/Controllers/ProductController';
 import CategoryDialog from '@/components/CategoryDialog.vue';
 import ConfirmDelete from '@/components/ConfirmDelete.vue';
 import MoveButtons from '@/components/MoveButtons.vue';
 import ProductDialog from '@/components/ProductDialog.vue';
 import ToggleSwitch from '@/components/ToggleSwitch.vue';
 import { catalog } from '@/routes';
+import * as categoryRoutes from '@/routes/categories';
 import { index as optionGroups } from '@/routes/option-groups';
+import * as productRoutes from '@/routes/products';
 import type { LinkableOptionGroup, PanelCategory, PanelProduct } from '@/types';
 
 defineOptions({
@@ -37,7 +37,7 @@ const productCount = computed(() =>
 
 function setAvailable(product: PanelProduct, isActive: boolean) {
     router.patch(
-        ProductController.availability.url(product.id),
+        productRoutes.availability.url(product.id),
         { is_active: isActive },
         { preserveScroll: true },
     );
@@ -132,7 +132,7 @@ function setAvailable(product: PanelProduct, isActive: boolean) {
                     <div class="flex flex-wrap items-center gap-2">
                         <MoveButtons
                             :name="`a categoria ${category.name}`"
-                            :url="CategoryController.move.url(category.id)"
+                            :url="categoryRoutes.move.url(category.id)"
                             :is-first="category.id === categories[0].id"
                             :is-last="category.id === categories.at(-1)?.id"
                         />
@@ -147,7 +147,7 @@ function setAvailable(product: PanelProduct, isActive: boolean) {
                         <ConfirmDelete
                             :title="`Excluir a categoria ${category.name}?`"
                             description="Esta ação não pode ser desfeita. Só dá para excluir uma categoria sem produtos."
-                            :url="CategoryController.destroy.url(category.id)"
+                            :url="categoryRoutes.destroy.url(category.id)"
                         >
                             <button
                                 type="button"
@@ -271,9 +271,7 @@ function setAvailable(product: PanelProduct, isActive: boolean) {
                                     <MoveButtons
                                         :name="product.name"
                                         :url="
-                                            ProductController.move.url(
-                                                product.id,
-                                            )
+                                            productRoutes.move.url(product.id)
                                         "
                                         :is-first="position === 0"
                                         :is-last="
@@ -302,7 +300,7 @@ function setAvailable(product: PanelProduct, isActive: boolean) {
                                             :title="`Excluir ${product.name}?`"
                                             description="O produto sai do cardápio e não pode ser recuperado. Os pedidos antigos não mudam. Se for só por hoje, use o botão Disponível."
                                             :url="
-                                                ProductController.destroy.url(
+                                                productRoutes.destroy.url(
                                                     product.id,
                                                 )
                                             "

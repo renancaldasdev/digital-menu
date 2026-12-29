@@ -2,11 +2,10 @@
 import { Head, useForm } from '@inertiajs/vue3';
 import { Plus, X } from '@lucide/vue';
 import { computed } from 'vue';
-import { update } from '@/actions/App/Http/Controllers/Settings/BusinessHourController';
 import CheckoutField from '@/components/CheckoutField.vue';
 import Heading from '@/components/Heading.vue';
 import { Button } from '@/components/ui/button';
-import { edit } from '@/routes/hours';
+import { edit, update } from '@/routes/hours';
 
 type Shift = { opens_at: string; closes_at: string };
 

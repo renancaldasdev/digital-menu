@@ -11,7 +11,7 @@ use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-/** Shape of the checkout. Prices, option limits and store rules are checked by the controller. */
+/** Shape of the checkout. Prices, option limits and store rules are checked by CheckoutService. */
 class StoreOrderRequest extends FormRequest
 {
     protected function prepareForValidation(): void

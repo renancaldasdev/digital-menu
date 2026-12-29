@@ -109,11 +109,11 @@ class Store extends Model
     /** Why a customer could not finish an order here, even with the store open. Null when nothing is missing. */
     public function missingToSell(): ?string
     {
-        if (! $this->productsOnSale()->get()->contains(fn (Product $product) => $product->canBeOrdered())) {
+        if (! $this->productsOnSale()->orderable()->exists()) {
             return 'Falta um produto disponível no cardápio.';
         }
 
-        if (! $this->accepts_pickup && ! ($this->accepts_delivery && $this->deliveryZones()->where('is_active', true)->exists())) {
+        if (! $this->accepts_pickup && ! ($this->accepts_delivery && $this->deliveryZones()->active()->exists())) {
             return 'Falta um bairro de entrega ou ativar a retirada.';
         }
 

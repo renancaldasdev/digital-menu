@@ -7,6 +7,7 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\Store;
 use Database\Seeders\DemoStoreSeeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 
@@ -97,6 +98,32 @@ it('creates one order when the same checkout is sent twice', function () {
     $this->post(route('menu.checkout.store', 'forno'), $payload)
         ->assertRedirect(route('menu.order', ['forno', $payload['order_id']]));
     expect(Order::count())->toBe(1);
+});
+
+it('shows the saved order when a second click arrives while the first is being saved', function () {
+    $payload = checkoutPayload($this->store);
+    // Products are read after the check for a repeated order and before the transaction.
+    Product::retrieved(function () use ($payload) {
+        if (Order::doesntExist()) {
+            Order::factory()->for($this->store)->create(['public_id' => $payload['order_id'], 'number' => 99]);
+        }
+    });
+
+    $this->post(route('menu.checkout.store', 'forno'), $payload)
+        ->assertRedirect(route('menu.order', ['forno', $payload['order_id']]));
+    expect(Order::sole()->number)->toBe(99);
+});
+
+it('saves the options of all items in one query', function () {
+    $payload = checkoutPayload($this->store, ['expected_total_cents' => 25200, 'change_for_cents' => null]);
+    $payload['items'][] = $payload['items'][0];
+    DB::enableQueryLog();
+
+    $this->post(route('menu.checkout.store', 'forno'), $payload)->assertSessionHasNoErrors();
+
+    expect(collect(DB::getQueryLog())->filter(fn (array $query) => str_starts_with($query['query'], 'insert into "order_item_options"')))->toHaveCount(1)
+        ->and(Order::sole()->items->map(fn ($item) => $item->options->pluck('option_name')->all())->all())
+        ->toBe([['Grande (8 fatias)', 'Catupiry'], ['Grande (8 fatias)', 'Catupiry']]);
 });
 
 it('keeps the customer name when the phone is already known', function () {

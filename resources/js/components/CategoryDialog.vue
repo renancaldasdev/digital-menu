@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import { useForm } from '@inertiajs/vue3';
 import { ref } from 'vue';
-import {
-    store,
-    update,
-} from '@/actions/App/Http/Controllers/CategoryController';
 import CheckoutField from '@/components/CheckoutField.vue';
 import { Button } from '@/components/ui/button';
 import {
@@ -17,6 +13,7 @@ import {
     DialogTitle,
     DialogTrigger,
 } from '@/components/ui/dialog';
+import { store, update } from '@/routes/categories';
 import type { PanelCategory } from '@/types';
 
 const props = defineProps<{ category?: PanelCategory }>();

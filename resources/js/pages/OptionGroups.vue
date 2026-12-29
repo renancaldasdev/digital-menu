@@ -1,17 +1,13 @@
 <script setup lang="ts">
 import { Head, router } from '@inertiajs/vue3';
 import { Plus } from '@lucide/vue';
-import {
-    availability,
-    destroy,
-    move,
-} from '@/actions/App/Http/Controllers/OptionGroupController';
 import ConfirmDelete from '@/components/ConfirmDelete.vue';
 import MoveButtons from '@/components/MoveButtons.vue';
 import OptionGroupDialog from '@/components/OptionGroupDialog.vue';
 import ToggleSwitch from '@/components/ToggleSwitch.vue';
 import { ruleLabel } from '@/lib/cart';
-import { index } from '@/routes/option-groups';
+import { destroy, index, move } from '@/routes/option-groups';
+import { availability } from '@/routes/options';
 import type { LinkableCategory, PanelOptionGroup } from '@/types';
 
 defineOptions({

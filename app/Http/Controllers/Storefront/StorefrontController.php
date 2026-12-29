@@ -2,11 +2,16 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Storefront;
 
+use App\Enums\FulfillmentType;
+use App\Enums\OrderStatus;
+use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Option;
 use App\Models\OptionGroup;
+use App\Models\Order;
+use App\Models\OrderItem;
 use App\Models\Product;
 use App\Models\Store;
 use App\Support\Money;
@@ -87,6 +92,31 @@ abstract class StorefrontController extends Controller
                         'price_cents' => $option->price_cents,
                     ]),
                 ]),
+        ];
+    }
+
+    /** @return array<string, mixed> */
+    protected function orderProps(Store $store, Order $order): array
+    {
+        $isDelivery = $order->fulfillment_type === FulfillmentType::Delivery;
+
+        return [
+            'number' => $order->number,
+            'status' => $order->status->label(),
+            'status_variant' => $order->status->chipVariant(),
+            'is_pending' => $order->status === OrderStatus::Pending,
+            'is_cancelled' => $order->status === OrderStatus::Cancelled,
+            'is_finished' => $order->status->isFinal(),
+            'fulfillment' => $order->fulfillment_type->label(),
+            'minutes' => $isDelivery ? $store->delivery_time_minutes : $store->pickup_time_minutes,
+            'payment' => $order->payment_method->label().($isDelivery ? ' na entrega' : ' na retirada'),
+            'items' => $order->loadMissing('items.options')->items->map(fn (OrderItem $item) => [
+                'summary' => $item->summary(),
+                'notes' => $item->notes,
+                'total' => Money::format($item->total_cents),
+            ])->all(),
+            'delivery_fee' => $isDelivery ? Money::format($order->delivery_fee_cents) : null,
+            'total' => Money::format($order->total_cents),
         ];
     }
 
