@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\MenuController;
 use App\Models\Store;
 use Database\Seeders\DemoStoreSeeder;
 use Illuminate\Http\Request;
@@ -9,6 +11,13 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Inertia\Response;
 use Laravel\Fortify\Http\Controllers\RegisteredUserController;
+
+// Before the landing page, which answers "/" on every other host.
+Route::domain('{slug}.'.config('app.base_domain'))
+    ->where(['slug' => '(?!(?:'.implode('|', Store::RESERVED_SLUGS).')\.)[^.]+'])
+    ->middleware('store.host')
+    ->get('/', MenuController::class)
+    ->name('menu');
 
 Route::get('/', function (Request $request): Response {
     $baseDomain = config('app.base_domain');
@@ -34,8 +43,8 @@ Route::post('register', [RegisteredUserController::class, 'store'])
     ->middleware(['guest', 'throttle:register'])
     ->name('register.store');
 
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'Dashboard')->name('dashboard');
+Route::middleware(['auth', 'verified', 'store.user'])->group(function () {
+    Route::get('dashboard', DashboardController::class)->name('dashboard');
 });
 
 require __DIR__.'/settings.php';

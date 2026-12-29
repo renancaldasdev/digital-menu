@@ -43,6 +43,11 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'store' => function () use ($request): ?array {
+                $store = $request->user()?->store;
+
+                return $store ? ['name' => $store->name, 'menu_url' => route('menu', $store->slug)] : null;
+            },
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }

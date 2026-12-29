@@ -8,8 +8,8 @@ const props = defineProps<{
 
 <template>
   <nav
-    aria-label="breadcrumb"
-    data-slot="breadcrumb"
+    aria-label="Você está em"
+    data-slot="Você está em"
     :class="props.class"
   >
     <slot />
