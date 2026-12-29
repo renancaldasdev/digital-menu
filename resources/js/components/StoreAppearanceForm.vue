@@ -76,7 +76,7 @@ function save() {
                     <input
                         id="brand_color"
                         type="color"
-                        class="h-(--touch-min) w-20 cursor-pointer rounded-(--radius-md) border border-line bg-surface p-1 focus-visible:outline-3 focus-visible:outline-(--focus)"
+                        class="h-(--touch-min) w-20 cursor-pointer rounded-md border border-line bg-surface p-1 focus-visible:outline-3 focus-visible:outline-(--focus)"
                         :value="color"
                         :aria-invalid="Boolean(form.errors.brand_color)"
                         aria-describedby="brand_color_help"

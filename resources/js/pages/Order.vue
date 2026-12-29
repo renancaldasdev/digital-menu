@@ -41,7 +41,7 @@ usePoll(15000, { only: ['order'] });
                 <h1 class="t-display">Pedido #{{ order.number }}</h1>
                 <p
                     v-if="store.is_demo"
-                    class="t-body rounded-(--radius-md) bg-(--info-bg) p-3 text-(--info-ink)"
+                    class="t-body rounded-md bg-(--info-bg) p-3 text-(--info-ink)"
                 >
                     Pedido simulado. Nada foi salvo nem enviado.
                 </p>
@@ -62,19 +62,19 @@ usePoll(15000, { only: ['order'] });
             </div>
 
             <section
-                class="flex flex-col gap-3 rounded-(--radius-xl) border border-line bg-surface p-4"
+                class="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4"
             >
                 <h2 class="t-product-name">Resumo</h2>
                 <div v-for="(item, index) in order.items" :key="index">
                     <p class="t-body flex justify-between gap-3">
-                        <span class="min-w-0 break-words">{{
+                        <span class="min-w-0 wrap-break-word">{{
                             item.summary
                         }}</span>
                         <span class="shrink-0">{{ item.total }}</span>
                     </p>
                     <p
                         v-if="item.notes"
-                        class="t-caption break-words text-ink-muted"
+                        class="t-caption wrap-break-word text-ink-muted"
                     >
                         Obs.: {{ item.notes }}
                     </p>

@@ -78,7 +78,7 @@ function setAvailable(product: PanelProduct, isActive: boolean) {
 
         <div
             v-if="categories.length === 0"
-            class="flex flex-col items-start gap-4 rounded-(--radius-xl) border border-line bg-surface p-6"
+            class="flex flex-col items-start gap-4 rounded-xl border border-line bg-surface p-6"
         >
             <div>
                 <h2 class="t-title">Monte o seu cardápio</h2>
@@ -161,14 +161,14 @@ function setAvailable(product: PanelProduct, isActive: boolean) {
 
                 <p
                     v-if="category.products.length === 0"
-                    class="t-body rounded-(--radius-xl) border border-line bg-surface p-6 text-ink-muted"
+                    class="t-body rounded-xl border border-line bg-surface p-6 text-ink-muted"
                 >
                     Nenhum produto em {{ category.name }}. Use “Novo produto”
                     para adicionar o primeiro.
                 </p>
                 <div
                     v-else
-                    class="overflow-x-auto rounded-(--radius-xl) border border-line bg-surface"
+                    class="overflow-x-auto rounded-xl border border-line bg-surface"
                 >
                     <table
                         class="t-body w-full min-w-3xl table-fixed text-left"
@@ -205,16 +205,16 @@ function setAvailable(product: PanelProduct, isActive: boolean) {
                                             :src="product.image_url"
                                             :alt="product.name"
                                             loading="lazy"
-                                            class="size-(--touch-min) shrink-0 rounded-(--radius-sm) object-cover"
+                                            class="size-(--touch-min) shrink-0 rounded-sm object-cover"
                                         />
                                         <span
                                             v-else
-                                            class="t-micro flex size-(--touch-min) shrink-0 items-center justify-center rounded-(--radius-sm) bg-(--sand) text-ink-muted"
+                                            class="t-micro flex size-(--touch-min) shrink-0 items-center justify-center rounded-sm bg-(--sand) text-ink-muted"
                                             >Foto</span
                                         >
                                         <div class="min-w-0">
                                             <p
-                                                class="t-body-strong break-words"
+                                                class="t-body-strong wrap-break-word"
                                             >
                                                 {{ product.name }}
                                             </p>

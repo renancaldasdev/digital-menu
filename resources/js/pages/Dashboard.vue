@@ -47,7 +47,7 @@ usePoll(10000, { only: ['today', 'isOpen', 'columns'] });
 
         <div
             v-if="isEmpty"
-            class="flex flex-col items-start gap-4 rounded-(--radius-xl) border border-line bg-surface p-6"
+            class="flex flex-col items-start gap-4 rounded-xl border border-line bg-surface p-6"
         >
             <div>
                 <h2 class="t-title">Nenhum pedido hoje</h2>

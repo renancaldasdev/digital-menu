@@ -10,7 +10,7 @@ const field = computed(() => ({
     'aria-invalid': props.error ? ('true' as const) : undefined,
     'aria-describedby': props.error ? errorId : undefined,
     class: [
-        't-body h-12 w-full rounded-(--radius-md) border bg-surface px-3 text-ink placeholder:text-ink-muted focus-visible:outline-3 focus-visible:outline-(--focus)',
+        't-body h-12 w-full rounded-md border bg-surface px-3 text-ink placeholder:text-ink-muted focus-visible:outline-3 focus-visible:outline-(--focus)',
         props.error ? 'border-(--danger-ink)' : 'border-line',
     ],
 }));

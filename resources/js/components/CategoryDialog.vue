@@ -69,7 +69,7 @@ function save() {
                     <input
                         v-model="form.is_active"
                         type="checkbox"
-                        class="size-5 accent-(--brand)"
+                        class="size-5 accent-brand"
                     />
                     Mostrar no cardápio
                 </label>

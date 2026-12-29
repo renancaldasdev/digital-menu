@@ -70,7 +70,7 @@ function slugify(text: string): string {
         </div>
 
         <div
-            class="grid gap-1.5 rounded-(--radius-md) border border-dashed border-line bg-surface px-3.5 py-3"
+            class="grid gap-1.5 rounded-md border border-dashed border-line bg-surface px-3.5 py-3"
         >
             <Label for="slug">Seu cardápio ficará em</Label>
             <div class="flex flex-wrap items-center gap-x-1">

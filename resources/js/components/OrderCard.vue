@@ -46,7 +46,7 @@ function changeStatus(status: string) {
             <li
                 v-for="(detail, index) in order.details"
                 :key="index"
-                class="cd-order__meta break-words"
+                class="cd-order__meta wrap-break-word"
             >
                 {{ detail }}
             </li>

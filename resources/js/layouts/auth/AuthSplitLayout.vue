@@ -16,10 +16,7 @@ const benefits = [
 </script>
 
 <template>
-    <!-- The login design uses a larger radius than the panel. -->
-    <div
-        class="grid min-h-svh bg-canvas text-ink [--radius:14px] lg:grid-cols-2"
-    >
+    <div class="grid min-h-svh bg-canvas text-ink lg:grid-cols-2">
         <main class="flex items-center justify-center px-4 py-12 sm:px-6">
             <div class="flex w-full max-w-105 flex-col gap-6">
                 <div class="flex flex-col items-start gap-1">

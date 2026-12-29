@@ -122,7 +122,7 @@ function save() {
 
             <ul
                 v-if="form.follows_hours"
-                class="rounded-(--radius-xl) border border-line bg-surface"
+                class="rounded-xl border border-line bg-surface"
             >
                 <li
                     v-for="day in form.days"
@@ -137,7 +137,7 @@ function save() {
                         >
                             <input
                                 type="checkbox"
-                                class="size-5 accent-(--brand)"
+                                class="size-5 accent-brand"
                                 :checked="day.shifts.length > 0"
                                 @change="
                                     setShifts(

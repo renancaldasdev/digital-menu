@@ -150,7 +150,7 @@ function submit() {
         >
             <p
                 v-if="store.is_demo"
-                class="t-body rounded-(--radius-md) bg-(--info-bg) p-3 text-(--info-ink)"
+                class="t-body rounded-md bg-(--info-bg) p-3 text-(--info-ink)"
             >
                 Loja de demonstração: o pedido é só uma simulação.
             </p>
@@ -161,7 +161,7 @@ function submit() {
                     :key="line.key"
                     class="t-body flex justify-between gap-3"
                 >
-                    <span class="min-w-0 break-words"
+                    <span class="min-w-0 wrap-break-word"
                         >{{ line.item.quantity }}× {{ line.name
                         }}{{ line.options && ` · ${line.options}` }}</span
                     >
@@ -348,7 +348,7 @@ function submit() {
 
             <p
                 v-if="itemsError"
-                class="t-body rounded-(--radius-md) bg-(--danger-bg) p-3 text-(--danger-ink)"
+                class="t-body rounded-md bg-(--danger-bg) p-3 text-(--danger-ink)"
                 role="alert"
             >
                 {{ itemsError }}

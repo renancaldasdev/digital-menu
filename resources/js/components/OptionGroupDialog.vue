@@ -351,9 +351,9 @@ function save() {
                                     v-model="form.product_ids"
                                     type="checkbox"
                                     :value="product.id"
-                                    class="size-5 shrink-0 accent-(--brand)"
+                                    class="size-5 shrink-0 accent-brand"
                                 />
-                                <span class="min-w-0 break-words">{{
+                                <span class="min-w-0 wrap-break-word">{{
                                     product.name
                                 }}</span>
                             </label>

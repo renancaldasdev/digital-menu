@@ -18,10 +18,6 @@
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
 
-    --radius-lg: var(--radius);
-    --radius-md: calc(var(--radius) - 2px);
-    --radius-sm: calc(var(--radius) - 4px);
-
     /* Design system (tokens.css) */
     --color-canvas: var(--canvas);
     --color-surface: var(--surface);

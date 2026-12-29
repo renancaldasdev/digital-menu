@@ -66,7 +66,7 @@ function setActive(zone: PanelZone, isActive: boolean) {
         </header>
 
         <form
-            class="flex flex-col gap-4 rounded-(--radius-xl) border border-line bg-surface p-6"
+            class="flex flex-col gap-4 rounded-xl border border-line bg-surface p-6"
             novalidate
             @submit.prevent="save"
         >
@@ -78,7 +78,7 @@ function setActive(zone: PanelZone, isActive: boolean) {
                     <input
                         v-model="form.accepts_delivery"
                         type="checkbox"
-                        class="size-5 accent-(--brand)"
+                        class="size-5 accent-brand"
                     />
                     Fazemos entrega
                 </label>
@@ -88,7 +88,7 @@ function setActive(zone: PanelZone, isActive: boolean) {
                     <input
                         v-model="form.accepts_pickup"
                         type="checkbox"
-                        class="size-5 accent-(--brand)"
+                        class="size-5 accent-brand"
                     />
                     O cliente pode retirar na loja
                 </label>
@@ -167,14 +167,11 @@ function setActive(zone: PanelZone, isActive: boolean) {
             </div>
             <p
                 v-if="zones.length === 0"
-                class="t-body rounded-(--radius-xl) border border-line bg-surface p-6 text-ink-muted"
+                class="t-body rounded-xl border border-line bg-surface p-6 text-ink-muted"
             >
                 Nenhum bairro cadastrado. Adicione os bairros onde você entrega.
             </p>
-            <ul
-                v-else
-                class="rounded-(--radius-xl) border border-line bg-surface"
-            >
+            <ul v-else class="rounded-xl border border-line bg-surface">
                 <li
                     v-for="zone in zones"
                     :key="zone.id"
@@ -186,7 +183,9 @@ function setActive(zone: PanelZone, isActive: boolean) {
                         @change="setActive(zone, $event)"
                     />
                     <div class="min-w-0 flex-1">
-                        <p class="t-body-strong break-words">{{ zone.name }}</p>
+                        <p class="t-body-strong wrap-break-word">
+                            {{ zone.name }}
+                        </p>
                         <p class="t-caption text-ink-muted">
                             {{ zone.fee_cents ? zone.fee : 'Entrega grátis'
                             }}{{ zone.is_active ? '' : ' · Pausado' }}

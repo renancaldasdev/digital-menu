@@ -174,14 +174,14 @@ function save() {
                             v-model="form.option_group_ids"
                             type="checkbox"
                             :value="group.id"
-                            class="size-5 shrink-0 accent-(--brand)"
+                            class="size-5 shrink-0 accent-brand"
                         />
                         <span class="min-w-0">
-                            <span class="t-body block break-words">{{
+                            <span class="t-body block wrap-break-word">{{
                                 group.name
                             }}</span>
                             <span
-                                class="t-caption block break-words text-ink-muted"
+                                class="t-caption block wrap-break-word text-ink-muted"
                                 >{{ ruleLabel(group) }} ·
                                 {{ group.options.join(', ') }}</span
                             >
