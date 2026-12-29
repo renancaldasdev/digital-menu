@@ -2,7 +2,6 @@
 import { Form, Head } from '@inertiajs/vue3';
 import InputError from '@/components/InputError.vue';
 import PasswordInput from '@/components/PasswordInput.vue';
-import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { store } from '@/routes/password/confirm';
@@ -14,24 +13,23 @@ import PasskeyVerify from '@/components/PasskeyVerify.vue';
 
 defineOptions({
     layout: {
-        title: 'Confirm password',
-        description:
-            'This is a secure area of the application. Please confirm your password before continuing.',
+        title: 'Confirme sua senha',
+        description: 'Por segurança, confirme sua senha para continuar.',
     },
 });
 </script>
 
 <template>
-    <Head title="Confirm password" />
+    <Head title="Confirme sua senha" />
 
     <PasskeyVerify
         :routes="{
             options: confirmOptions(),
             submit: confirmStore(),
         }"
-        label="Confirm with passkey"
-        loading-label="Confirming..."
-        separator="Or confirm with password"
+        label="Confirmar com chave de acesso"
+        loading-label="Confirmando..."
+        separator="ou confirme com a senha"
     />
 
     <Form
@@ -41,11 +39,11 @@ defineOptions({
     >
         <div class="space-y-6">
             <div class="grid gap-2">
-                <Label htmlFor="password">Password</Label>
+                <Label for="password">Senha</Label>
                 <PasswordInput
+                    class="h-12 bg-surface"
                     id="password"
                     name="password"
-                    class="mt-1 block w-full"
                     required
                     autocomplete="current-password"
                     autofocus
@@ -55,14 +53,15 @@ defineOptions({
             </div>
 
             <div class="flex items-center">
-                <Button
-                    class="w-full"
+                <button
+                    type="submit"
                     :disabled="processing"
                     data-test="confirm-password-button"
+                    class="cd-btn cd-btn--primary h-13 w-full text-base disabled:opacity-50"
                 >
                     <Spinner v-if="processing" />
-                    Confirm password
-                </Button>
+                    Confirmar senha
+                </button>
             </div>
         </div>
     </Form>

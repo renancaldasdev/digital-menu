@@ -70,6 +70,7 @@ class FortifyServiceProvider extends ServiceProvider
         ]));
 
         Fortify::registerView(fn () => Inertia::render('auth/Register', [
+            'baseDomain' => config('app.base_domain'),
             'passwordRules' => Password::defaults()->toPasswordRulesString(),
         ]));
 
