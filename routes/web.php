@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Models\Store;
+use Database\Seeders\DemoStoreSeeder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -17,6 +19,13 @@ Route::get('/', function (Request $request): Response {
         'registerUrl' => $appUrl.route('register', absolute: false),
         'loginUrl' => $appUrl.route('login', absolute: false),
         'baseDomain' => $baseDomain,
+        'demoUrl' => Store::where('slug', DemoStoreSeeder::SLUG)->exists()
+            ? str_replace('://app.', '://'.DemoStoreSeeder::SLUG.'.', $appUrl)
+            : null,
+        // The seeder only sets the known password locally.
+        'demoLogin' => app()->isLocal()
+            ? ['email' => DemoStoreSeeder::EMAIL, 'password' => DemoStoreSeeder::LOCAL_PASSWORD]
+            : null,
     ]);
 })->name('home');
 

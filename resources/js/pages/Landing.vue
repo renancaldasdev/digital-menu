@@ -14,6 +14,8 @@ defineProps<{
     registerUrl: string;
     loginUrl: string;
     baseDomain: string;
+    demoUrl: string | null;
+    demoLogin: { email: string; password: string } | null;
 }>();
 
 const steps = [
@@ -150,15 +152,58 @@ const sampleOrders = [
                         link só seu e acompanhe cada pedido em um painel em
                         tempo real.
                     </p>
-                    <a
-                        :href="registerUrl"
-                        class="cd-btn cd-btn--primary h-13 px-6.5 text-base"
-                        >Criar meu cardápio</a
-                    >
+                    <div class="flex flex-wrap gap-3">
+                        <a
+                            :href="registerUrl"
+                            class="cd-btn cd-btn--primary h-13 px-6.5 text-base"
+                            >Criar meu cardápio</a
+                        >
+                        <a
+                            v-if="demoUrl"
+                            :href="demoUrl"
+                            class="cd-btn cd-btn--secondary h-13 px-6.5 text-base"
+                            >Ver cardápio de exemplo</a
+                        >
+                    </div>
                     <span class="t-caption text-ink-muted"
                         >Sem instalar nada. Funciona direto no celular do seu
                         cliente.</span
                     >
+                    <section
+                        v-if="demoUrl && demoLogin"
+                        aria-labelledby="demo-title"
+                        class="flex w-full max-w-lg flex-col gap-3 rounded-(--radius-xl) border border-line bg-surface p-5"
+                    >
+                        <h2 id="demo-title" class="t-title">
+                            Como testar a demonstração
+                        </h2>
+                        <ol
+                            class="t-body flex list-decimal flex-col gap-2 pl-5"
+                        >
+                            <li>
+                                Abra o cardápio de exemplo para ver a loja como
+                                o seu cliente vê.
+                            </li>
+                            <li>
+                                <a :href="loginUrl" class="font-bold underline"
+                                    >Entre no painel</a
+                                >
+                                com o acesso de teste abaixo.
+                            </li>
+                        </ol>
+                        <dl
+                            class="t-body grid grid-cols-[auto_1fr] gap-x-3 gap-y-1"
+                        >
+                            <dt class="text-ink-muted">E-mail</dt>
+                            <dd class="font-bold break-all select-all">
+                                {{ demoLogin.email }}
+                            </dd>
+                            <dt class="text-ink-muted">Senha</dt>
+                            <dd class="font-bold break-all select-all">
+                                {{ demoLogin.password }}
+                            </dd>
+                        </dl>
+                    </section>
                 </div>
 
                 <div class="flex justify-center" aria-hidden="true">
