@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Models\Concerns\BelongsToStore;
+use App\Models\Concerns\HasPublicId;
 use App\Support\Money;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -15,7 +16,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Product extends Model
 {
-    use BelongsToStore, SoftDeletes;
+    use BelongsToStore, HasPublicId, SoftDeletes;
 
     protected $fillable = [
         'store_id', 'category_id', 'name', 'description', 'price_cents', 'image_path', 'position', 'is_active',

@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Models\Concerns\BelongsToStore;
+use App\Models\Concerns\HasPublicId;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class DeliveryZone extends Model
 {
-    use BelongsToStore;
+    use BelongsToStore, HasPublicId;
 
     protected $fillable = ['store_id', 'name', 'fee_cents', 'is_active'];
 

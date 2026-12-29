@@ -14,8 +14,8 @@ enum PaymentMethod: string
     {
         return match ($this) {
             self::Cash => 'Dinheiro',
-            self::CardOnDelivery => 'Cartão na entrega',
-            self::PixManual => 'PIX',
+            self::CardOnDelivery => 'Cartão',
+            self::PixManual => 'Pix',
         };
     }
 }

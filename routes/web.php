@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\OrderController;
 use App\Models\Store;
 use Database\Seeders\DemoStoreSeeder;
 use Illuminate\Http\Request;
@@ -16,8 +18,14 @@ use Laravel\Fortify\Http\Controllers\RegisteredUserController;
 Route::domain('{slug}.'.config('app.base_domain'))
     ->where(['slug' => '(?!(?:'.implode('|', Store::RESERVED_SLUGS).')\.)[^.]+'])
     ->middleware('store.host')
-    ->get('/', MenuController::class)
-    ->name('menu');
+    ->group(function () {
+        Route::get('/', [MenuController::class, 'index'])->name('menu');
+        Route::get('products/{product}', [MenuController::class, 'product'])->whereUlid('product')->name('menu.product');
+        Route::get('cart', [MenuController::class, 'cart'])->name('menu.cart');
+        Route::get('checkout', [CheckoutController::class, 'create'])->name('menu.checkout');
+        Route::post('checkout', [CheckoutController::class, 'store'])->middleware('throttle:checkout')->name('menu.checkout.store');
+        Route::get('orders/{order}', [CheckoutController::class, 'show'])->whereUlid('order')->name('menu.order');
+    });
 
 Route::get('/', function (Request $request): Response {
     $baseDomain = config('app.base_domain');
@@ -45,6 +53,7 @@ Route::post('register', [RegisteredUserController::class, 'store'])
 
 Route::middleware(['auth', 'verified', 'store.user'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
+    Route::patch('orders/{order}', [OrderController::class, 'update'])->name('orders.update');
 });
 
 require __DIR__.'/settings.php';

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Models\Concerns\BelongsToStore;
+use App\Models\Concerns\HasPublicId;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /** "Size", "Extras", "Crust"... min_select 0 = optional; max_select 1 = single choice. */
 class OptionGroup extends Model
 {
-    use BelongsToStore;
+    use BelongsToStore, HasPublicId;
 
     protected $fillable = ['store_id', 'name', 'min_select', 'max_select', 'position'];
 

@@ -33,6 +33,17 @@ it('can run again without duplicating the demo store', function () {
     expect(Store::count())->toBe(1)->and(Product::count())->toBe($products);
 });
 
+it('adds delivery zones to a demo store that has none', function () {
+    $this->seed(DemoStoreSeeder::class);
+    $store = Store::sole();
+    $store->deliveryZones()->delete();
+
+    $this->seed(DemoStoreSeeder::class);
+    $this->seed(DemoStoreSeeder::class);
+
+    expect($store->deliveryZones()->count())->toBe(3);
+});
+
 it('does not use the known password outside the local environment', function () {
     $this->seed(DemoStoreSeeder::class);
 

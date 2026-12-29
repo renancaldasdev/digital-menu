@@ -32,6 +32,15 @@ it('rejects invalid transitions without changing the order', function () {
         ->and($order->statusHistories()->count())->toBe(1);
 });
 
+it('checks the saved status when another screen already moved the order', function () {
+    $order = Order::factory()->create();
+    $stale = Order::findOrFail($order->id);
+    $order->transitionTo(OrderStatus::Confirmed);
+
+    expect(fn () => $stale->transitionTo(OrderStatus::Confirmed))->toThrow(InvalidArgumentException::class);
+    expect($order->statusHistories()->count())->toBe(2);
+});
+
 it('keeps the sold name and price when the product changes', function () {
     $order = Order::factory()->create();
     $category = $order->store->categories()->create(['name' => 'Pizzas']);

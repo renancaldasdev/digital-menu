@@ -51,16 +51,26 @@ class DemoStoreSeeder extends Seeder
         'Gás' => [1, 1, ['Sem gás' => 0, 'Com gás' => 0]],
     ];
 
+    private const DELIVERY_ZONES = ['Centro' => 400, 'Jardim América' => 600, 'Vila Nova' => 600];
+
     public function run(): void
     {
-        if (Store::withTrashed()->where('slug', self::SLUG)->exists()) {
-            $this->command?->warn('A loja demo já existe. Nada foi alterado.');
+        $existing = Store::withTrashed()->where('slug', self::SLUG)->first();
+
+        if ($existing !== null) {
+            // Demo stores created before the checkout have no zones, so they could not take deliveries.
+            if ($existing->deliveryZones()->doesntExist()) {
+                $this->createDeliveryZones($existing);
+            }
+
+            $this->command?->warn('A loja demo já existe. O cardápio não foi alterado.');
 
             return;
         }
 
         DB::transaction(function (): void {
             $store = $this->createStore();
+            $this->createDeliveryZones($store);
 
             foreach (array_keys(self::OPTION_GROUPS) as $groupPosition => $name) {
                 [$min, $max, $options] = self::OPTION_GROUPS[$name];
@@ -92,6 +102,13 @@ class DemoStoreSeeder extends Seeder
                 }
             }
         });
+    }
+
+    private function createDeliveryZones(Store $store): void
+    {
+        foreach (self::DELIVERY_ZONES as $name => $fee) {
+            $store->deliveryZones()->create(['name' => $name, 'fee_cents' => $fee]);
+        }
     }
 
     private function createStore(): Store
