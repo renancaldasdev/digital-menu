@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Middleware;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -46,7 +47,15 @@ class HandleInertiaRequests extends Middleware
             'store' => function () use ($request): ?array {
                 $store = $request->user()?->store;
 
-                return $store ? ['name' => $store->name, 'menu_url' => route('menu', $store->slug)] : null;
+                return $store ? [
+                    'name' => $store->name,
+                    'menu_url' => route('menu', $store->slug),
+                    'logo_url' => $store->logo_path ? Storage::disk('public')->url($store->logo_path) : null,
+                    'is_open' => $store->is_open,
+                    'is_open_now' => $store->isOpenNow(),
+                    'opens_label' => $store->nextOpeningLabel(),
+                    'missing_to_sell' => $store->is_open ? $store->missingToSell() : null,
+                ] : null;
             },
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];

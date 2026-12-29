@@ -7,7 +7,14 @@ const name = computed(() => page.props.store?.name ?? page.props.name);
 </script>
 
 <template>
+    <img
+        v-if="page.props.store?.logo_url"
+        :src="page.props.store.logo_url"
+        alt=""
+        class="size-8 shrink-0 rounded-md object-contain"
+    />
     <div
+        v-else
         class="flex aspect-square size-8 items-center justify-center rounded-md bg-brand-tint font-extrabold text-brand-tint-ink"
         aria-hidden="true"
     >

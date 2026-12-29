@@ -11,7 +11,6 @@ use App\Models\Product;
 use App\Models\Store;
 use App\Support\Money;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection as SupportCollection;
 use Illuminate\Support\Facades\Storage;
@@ -24,13 +23,14 @@ abstract class StorefrontController extends Controller
         return $request->attributes->get('store');
     }
 
-    /** @return array{name: string, brand_color: string|null, is_open: bool, is_demo: bool, min_order_cents: int} */
+    /** @return array{name: string, brand_color: string|null, is_open: bool, opens_label: string|null, is_demo: bool, min_order_cents: int} */
     protected function storeProps(Store $store): array
     {
         return [
             'name' => $store->name,
             'brand_color' => $store->brand_color,
             'is_open' => $store->isOpenNow(),
+            'opens_label' => $store->nextOpeningLabel(),
             'is_demo' => $store->isDemo(),
             'min_order_cents' => (int) $store->min_order_cents,
         ];
@@ -48,7 +48,7 @@ abstract class StorefrontController extends Controller
             ->get()
             ->each(fn (Category $category) => $category->setRelation(
                 'products',
-                $category->products->filter($this->canBeOrdered(...))->values(),
+                $category->products->filter(fn (Product $product) => $product->canBeOrdered())->values(),
             ))
             ->filter(fn (Category $category) => $category->products->isNotEmpty())
             ->values();
@@ -61,23 +61,6 @@ abstract class StorefrontController extends Controller
             ->toBase()
             ->flatMap(fn (Category $category) => $category->products->map($this->productProps(...)))
             ->values();
-    }
-
-    /** @return HasMany<Product, Store> check canBeOrdered() on the results */
-    protected function productsOnSale(Store $store): HasMany
-    {
-        return $store->products()
-            ->active()
-            ->whereHas('category', fn ($query) => $query->active())
-            ->with(['optionGroups.options' => fn ($query) => $query->active()]);
-    }
-
-    /** False when a required group cannot be fulfilled with the active options. */
-    protected function canBeOrdered(Product $product): bool
-    {
-        return $product->optionGroups->every(
-            fn (OptionGroup $group) => $group->min_select <= min($group->max_select, $group->options->count()),
-        );
     }
 
     /** @return array<string, mixed> */

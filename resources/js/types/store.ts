@@ -3,6 +3,8 @@ export type PublicStore = {
     name: string;
     brand_color: string | null;
     is_open: boolean;
+    /** "Abre hoje às 18h", only when closed by the business hours. */
+    opens_label: string | null;
     is_demo: boolean;
     min_order_cents: number;
 };
@@ -53,4 +55,65 @@ export type OrderSummary = {
     action: { status: string; label: string } | null;
     /** Null when the order can no longer be cancelled. */
     cancel_label: string | null;
+};
+
+export type PanelProduct = {
+    id: string;
+    category_id: string;
+    name: string;
+    description: string | null;
+    price: string;
+    price_cents: number;
+    image_url: string | null;
+    is_active: boolean;
+    /** False when a required option group has too few active options. */
+    can_be_ordered: boolean;
+    option_groups: { id: string; name: string }[];
+};
+
+export type PanelCategory = {
+    id: string;
+    name: string;
+    is_active: boolean;
+    products: PanelProduct[];
+};
+
+export type PanelZone = {
+    id: string;
+    name: string;
+    fee: string;
+    fee_cents: number;
+    is_active: boolean;
+};
+
+export type PanelOptionGroup = {
+    id: string;
+    name: string;
+    min_select: number;
+    max_select: number;
+    can_be_fulfilled: boolean;
+    options: {
+        id: string;
+        name: string;
+        price: string;
+        price_cents: number;
+        is_active: boolean;
+    }[];
+    product_ids: string[];
+};
+
+/** Products that can use an option group. */
+export type LinkableCategory = {
+    id: string;
+    name: string;
+    products: { id: string; name: string; price_cents: number }[];
+};
+
+/** Option group that a product can use. */
+export type LinkableOptionGroup = {
+    id: string;
+    name: string;
+    min_select: number;
+    max_select: number;
+    options: string[];
 };

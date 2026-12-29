@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Models\Concerns\BelongsToStore;
+use App\Models\Concerns\HasPosition;
 use App\Models\Concerns\HasPublicId;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -13,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /** "Size", "Extras", "Crust"... min_select 0 = optional; max_select 1 = single choice. */
 class OptionGroup extends Model
 {
-    use BelongsToStore, HasPublicId;
+    use BelongsToStore, HasPosition, HasPublicId;
 
     protected $fillable = ['store_id', 'name', 'min_select', 'max_select', 'position'];
 
@@ -33,6 +35,18 @@ class OptionGroup extends Model
     public function products(): BelongsToMany
     {
         return $this->belongsToMany(Product::class, 'option_group_product')->withPivot('position');
+    }
+
+    /** @return Builder<static> */
+    protected function siblings(): Builder
+    {
+        return static::query()->where('store_id', $this->store_id);
+    }
+
+    /** False when the active options are fewer than the customer must choose: its products leave the menu. */
+    public function canBeFulfilled(): bool
+    {
+        return $this->min_select <= min($this->max_select, $this->options->where('is_active', true)->count());
     }
 
     public function isRequired(): bool

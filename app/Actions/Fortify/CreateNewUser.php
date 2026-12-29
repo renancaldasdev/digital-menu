@@ -7,6 +7,7 @@ namespace App\Actions\Fortify;
 use App\Concerns\ProfileValidationRules;
 use App\Models\Store;
 use App\Models\User;
+use Database\Seeders\DemoStoreSeeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -30,7 +31,7 @@ class CreateNewUser implements CreatesNewUsers
         Validator::make($input, [
             'store_name' => ['required', 'string', 'max:255'],
             // Rule::unique also counts soft deleted stores, like the database index does.
-            'slug' => ['bail', 'required', 'string', 'regex:'.Store::SLUG_REGEX, Rule::notIn(Store::RESERVED_SLUGS), Rule::unique(Store::class)],
+            'slug' => ['bail', 'required', 'string', 'regex:'.Store::SLUG_REGEX, Rule::notIn([...Store::RESERVED_SLUGS, DemoStoreSeeder::SLUG]), Rule::unique(Store::class)],
             'whatsapp' => ['required', 'digits_between:10,11'],
             'email' => $this->emailRules(),
             'password' => ['required', 'string', Password::default()],

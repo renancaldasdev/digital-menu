@@ -67,6 +67,15 @@ class Store extends Model
         return $this->hasMany(Product::class);
     }
 
+    /** @return HasMany<Product, $this> check canBeOrdered() on the results */
+    public function productsOnSale(): HasMany
+    {
+        return $this->products()
+            ->active()
+            ->whereHas('category', fn ($query) => $query->active())
+            ->with(['optionGroups.options' => fn ($query) => $query->active()]);
+    }
+
     /** @return HasMany<OptionGroup, $this> */
     public function optionGroups(): HasMany
     {
@@ -97,6 +106,20 @@ class Store extends Model
         return $this->slug === DemoStoreSeeder::SLUG;
     }
 
+    /** Why a customer could not finish an order here, even with the store open. Null when nothing is missing. */
+    public function missingToSell(): ?string
+    {
+        if (! $this->productsOnSale()->get()->contains(fn (Product $product) => $product->canBeOrdered())) {
+            return 'Falta um produto disponível no cardápio.';
+        }
+
+        if (! $this->accepts_pickup && ! ($this->accepts_delivery && $this->deliveryZones()->where('is_active', true)->exists())) {
+            return 'Falta um bairro de entrega ou ativar a retirada.';
+        }
+
+        return null;
+    }
+
     /** Manual switch AND inside a business-hours shift (no shifts registered = only the switch counts). */
     public function isOpenNow(?CarbonInterface $now = null): bool
     {
@@ -113,6 +136,38 @@ class Store extends Model
         $now ??= now();
 
         return $hours->contains(fn (BusinessHour $shift) => $shift->coversInstant($now));
+    }
+
+    /** "Abre hoje às 18h". Null when the store is open, switched off or has no business hours. */
+    public function nextOpeningLabel(?CarbonInterface $now = null): ?string
+    {
+        $now ??= now();
+
+        if (! $this->is_open || $this->isOpenNow($now)) {
+            return null;
+        }
+
+        // Up to 7, because the next shift may be on this same weekday, next week.
+        foreach (range(0, 7) as $days) {
+            $date = $now->toImmutable()->addDays($days);
+            $opensAt = $this->businessHours
+                ->where('weekday', $date->dayOfWeek)
+                ->map(fn (BusinessHour $shift) => $date->setTimeFromTimeString($shift->opens_at))
+                ->filter(fn (CarbonInterface $opening) => $opening->greaterThan($now))
+                ->min();
+
+            if ($opensAt !== null) {
+                $day = match ($days) {
+                    0 => 'hoje',
+                    1 => 'amanhã',
+                    default => BusinessHour::WEEKDAYS[$date->dayOfWeek],
+                };
+
+                return "Abre {$day} às ".$opensAt->format($opensAt->minute === 0 ? 'G\\h' : 'G\\hi');
+            }
+        }
+
+        return null;
     }
 
     /**

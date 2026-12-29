@@ -12,6 +12,9 @@ class BusinessHour extends Model
 {
     use BelongsToStore;
 
+    /** By weekday number. */
+    public const WEEKDAYS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+
     protected $fillable = ['store_id', 'weekday', 'opens_at', 'closes_at'];
 
     /** @return array<string, string> */
