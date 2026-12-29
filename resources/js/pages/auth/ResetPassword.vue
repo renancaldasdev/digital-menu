@@ -3,7 +3,6 @@ import { Form, Head } from '@inertiajs/vue3';
 import { ref } from 'vue';
 import InputError from '@/components/InputError.vue';
 import PasswordInput from '@/components/PasswordInput.vue';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
@@ -11,8 +10,8 @@ import { update } from '@/routes/password';
 
 defineOptions({
     layout: {
-        title: 'Reset password',
-        description: 'Please enter your new password below',
+        title: 'Crie uma nova senha',
+        description: 'Depois é só entrar com a senha nova.',
     },
 });
 
@@ -26,7 +25,7 @@ const inputEmail = ref(props.email);
 </script>
 
 <template>
-    <Head title="Reset password" />
+    <Head title="Nova senha" />
 
     <Form
         v-bind="update.form()"
@@ -36,55 +35,58 @@ const inputEmail = ref(props.email);
     >
         <div class="grid gap-6">
             <div class="grid gap-2">
-                <Label for="email">Email</Label>
+                <Label for="email">E-mail</Label>
                 <Input
+                    class="h-12 bg-surface"
                     id="email"
                     type="email"
                     name="email"
                     autocomplete="email"
                     v-model="inputEmail"
-                    class="mt-1 block w-full"
                     readonly
                 />
                 <InputError :message="errors.email" class="mt-2" />
             </div>
 
             <div class="grid gap-2">
-                <Label for="password">Password</Label>
+                <Label for="password">Nova senha</Label>
                 <PasswordInput
+                    class="h-12 bg-surface"
                     id="password"
                     name="password"
                     autocomplete="new-password"
-                    class="mt-1 block w-full"
                     autofocus
-                    placeholder="Password"
                     :passwordrules="passwordRules"
+                    aria-describedby="password-hint"
                 />
+                <p id="password-hint" class="t-caption text-ink-muted">
+                    Mínimo de 8 caracteres, com maiúscula, minúscula, número e
+                    símbolo.
+                </p>
                 <InputError :message="errors.password" />
             </div>
 
             <div class="grid gap-2">
-                <Label for="password_confirmation"> Confirm password </Label>
+                <Label for="password_confirmation">Confirme a nova senha</Label>
                 <PasswordInput
+                    class="h-12 bg-surface"
                     id="password_confirmation"
                     name="password_confirmation"
                     autocomplete="new-password"
-                    class="mt-1 block w-full"
-                    placeholder="Confirm password"
                     :passwordrules="passwordRules"
                 />
                 <InputError :message="errors.password_confirmation" />
             </div>
 
-            <Button
+            <button
                 type="submit"
-                class="mt-4 w-full"
                 :disabled="processing"
                 data-test="reset-password-button"
+                class="cd-btn cd-btn--primary h-13 w-full text-base disabled:opacity-50"
             >
                 <Spinner v-if="processing" />
-                Reset password
-            </Button>
+                Salvar nova senha
+            </button>
         </div>
     </Form>
 </template>

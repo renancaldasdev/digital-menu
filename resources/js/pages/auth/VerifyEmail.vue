@@ -1,16 +1,15 @@
 <script setup lang="ts">
 import { Form, Head } from '@inertiajs/vue3';
 import TextLink from '@/components/TextLink.vue';
-import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { logout } from '@/routes';
 import { send } from '@/routes/verification';
 
 defineOptions({
     layout: {
-        title: 'Email verification',
+        title: 'Confirme seu e-mail',
         description:
-            'Please verify your email address by clicking on the link we just emailed to you.',
+            'Enviamos um link para o seu e-mail. Clique nele para liberar o painel.',
     },
 });
 
@@ -20,14 +19,13 @@ defineProps<{
 </script>
 
 <template>
-    <Head title="Email verification" />
+    <Head title="Confirme seu e-mail" />
 
     <div
         v-if="status === 'verification-link-sent'"
-        class="mb-4 text-center text-sm font-medium text-green-600"
+        class="mb-4 text-center text-sm font-medium text-(--success-ink)"
     >
-        A new verification link has been sent to the email address you provided
-        during registration.
+        Enviamos um novo link para o e-mail do seu cadastro.
     </div>
 
     <Form
@@ -35,13 +33,17 @@ defineProps<{
         class="space-y-6 text-center"
         v-slot="{ processing }"
     >
-        <Button :disabled="processing" variant="secondary">
+        <button
+            type="submit"
+            :disabled="processing"
+            class="cd-btn cd-btn--secondary h-13 w-full text-base disabled:opacity-50"
+        >
             <Spinner v-if="processing" />
-            Resend verification email
-        </Button>
+            Reenviar e-mail
+        </button>
 
         <TextLink :href="logout()" as="button" class="mx-auto block text-sm">
-            Log out
+            Sair
         </TextLink>
     </Form>
 </template>

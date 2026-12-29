@@ -4,7 +4,6 @@ import { router } from '@inertiajs/vue3';
 import { usePasskeyVerify } from '@laravel/passkeys/vue';
 import { KeyRound } from '@lucide/vue';
 import InputError from '@/components/InputError.vue';
-import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Spinner } from '@/components/ui/spinner';
 
@@ -38,10 +37,9 @@ const { verify, isLoading, error, isSupported } = usePasskeyVerify({
 <template>
     <div v-if="isSupported">
         <div class="grid gap-2">
-            <Button
+            <button
                 type="button"
-                variant="outline"
-                class="w-full"
+                class="cd-btn cd-btn--secondary h-12 w-full disabled:opacity-50"
                 @click="verify"
                 :disabled="isLoading"
             >
@@ -49,10 +47,10 @@ const { verify, isLoading, error, isSupported } = usePasskeyVerify({
                 <KeyRound v-else class="h-4 w-4" />
                 {{
                     isLoading
-                        ? (props.loadingLabel ?? 'Authenticating...')
-                        : (props.label ?? 'Sign in with a passkey')
+                        ? (props.loadingLabel ?? 'Autenticando...')
+                        : (props.label ?? 'Entrar com chave de acesso')
                 }}
-            </Button>
+            </button>
 
             <div v-if="error" class="text-center">
                 <InputError :message="error" />
@@ -63,9 +61,9 @@ const { verify, isLoading, error, isSupported } = usePasskeyVerify({
             <div class="absolute inset-0 flex items-center">
                 <Separator class="w-full" />
             </div>
-            <div class="relative flex justify-center text-xs uppercase">
+            <div class="relative flex justify-center text-sm">
                 <span class="bg-background px-2 text-muted-foreground">
-                    {{ props.separator ?? 'Or continue with email' }}
+                    {{ props.separator ?? 'ou entre com e-mail' }}
                 </span>
             </div>
         </div>

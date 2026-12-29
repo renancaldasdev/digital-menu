@@ -1,0 +1,11 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'reset' => 'Sua senha foi redefinida.',
+    'sent' => 'Enviamos o link para redefinir a senha por e-mail.',
+    'throttled' => 'Aguarde um pouco antes de tentar de novo.',
+    'token' => 'Este link de redefinição não é mais válido. Peça um novo.',
+    'user' => 'Não encontramos uma conta com esse e-mail.',
+];

@@ -10,8 +10,8 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Laravel\Fortify\Features;
 use Laravel\Fortify\Fortify;
@@ -70,6 +70,7 @@ class FortifyServiceProvider extends ServiceProvider
         ]));
 
         Fortify::registerView(fn () => Inertia::render('auth/Register', [
+            'baseDomain' => config('app.base_domain'),
             'passwordRules' => Password::defaults()->toPasswordRulesString(),
         ]));
 
@@ -87,11 +88,14 @@ class FortifyServiceProvider extends ServiceProvider
             return Limit::perMinute(5)->by($request->session()->get('login.id'));
         });
 
-        RateLimiter::for('login', function (Request $request) {
-            $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())).'|'.$request->ip());
-
-            return Limit::perMinute(5)->by($throttleKey);
-        });
+        foreach (['login', 'register'] as $name) {
+            RateLimiter::for($name, fn (Request $request) => Limit::perMinute(10)
+                ->by($request->ip())
+                // Shown under the form field instead of a bare 429 page.
+                ->response(fn (Request $request, array $headers) => throw ValidationException::withMessages([
+                    'email' => __('auth.throttle', ['seconds' => $headers['Retry-After']]),
+                ])->status(429)));
+        }
 
         RateLimiter::for('passkeys', function (Request $request) {
             return Limit::perMinute(10)->by(

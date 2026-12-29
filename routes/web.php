@@ -2,9 +2,28 @@
 
 declare(strict_types=1);
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
+use Inertia\Response;
+use Laravel\Fortify\Http\Controllers\RegisteredUserController;
 
-Route::inertia('/', 'Welcome')->name('home');
+Route::get('/', function (Request $request): Response {
+    $baseDomain = config('app.base_domain');
+    // Keeps the current scheme and port, so the links also work in local dev.
+    $appUrl = str_replace($request->getHost(), "app.{$baseDomain}", $request->getSchemeAndHttpHost());
+
+    return Inertia::render('Landing', [
+        'registerUrl' => $appUrl.route('register', absolute: false),
+        'loginUrl' => $appUrl.route('login', absolute: false),
+        'baseDomain' => $baseDomain,
+    ]);
+})->name('home');
+
+// Replaces Fortify's own route, which has no rate limit option for registration.
+Route::post('register', [RegisteredUserController::class, 'store'])
+    ->middleware(['guest', 'throttle:register'])
+    ->name('register.store');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'Dashboard')->name('dashboard');
