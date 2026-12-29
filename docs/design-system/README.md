@@ -35,7 +35,7 @@ Uma cor de marca sobre neutros quentes. Os tokens estão em `tokens.json`; as re
 
 ## Tipografia
 
-Plus Jakarta Sans, nos pesos 400 a 800, carregada pelo Google Fonts. Estilos em `type.groups`: `display` (28px), `title-lg` (20px, nome da loja), `title` (18px, seções), `product-name` (16px), `body` e `body-strong` (14px), `caption` (13px, descrições), `label` (12.5px, chips) e `micro` (11px, legendas de foto). Títulos usam peso 800, preços e botões 700.
+Plus Jakarta Sans, nos pesos 400 a 800, instalada no projeto (`@fontsource/plus-jakarta-sans`, configurada em `vite.config.ts`). Estilos em `type.groups`: `display` (28px), `title-lg` (20px, nome da loja), `title` (18px, seções), `product-name` (16px), `body` e `body-strong` (14px), `caption` (13px, descrições), `label` (12.5px, chips) e `micro` (11px, legendas de foto). Títulos usam peso 800, preços e botões 700.
 
 ## Espaçamento, raios e sombras
 
@@ -63,13 +63,9 @@ Cada um tem guia em `components/<Nome>/README.md` e prévia ao vivo.
 
 ## Como usar
 
-Carregue `tokens.css` e depois `components/bundle.css`, mais a fonte:
+Carregue `tokens.css` e depois `components/bundle.css`. No app, a fonte entra pela diretiva `@fonts` do layout:
 
 ```html
-<link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-/>
 <button class="cd-btn cd-btn--primary">Finalizar pedido</button>
 ```
 
