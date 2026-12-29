@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Inertia\Response;
+use Laravel\Fortify\Http\Controllers\RegisteredUserController;
 
 Route::get('/', function (Request $request): Response {
     $baseDomain = config('app.base_domain');
@@ -18,6 +19,11 @@ Route::get('/', function (Request $request): Response {
         'baseDomain' => $baseDomain,
     ]);
 })->name('home');
+
+// Replaces Fortify's own route, which has no rate limit option for registration.
+Route::post('register', [RegisteredUserController::class, 'store'])
+    ->middleware(['guest', 'throttle:register'])
+    ->name('register.store');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'Dashboard')->name('dashboard');

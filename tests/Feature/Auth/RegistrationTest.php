@@ -80,6 +80,39 @@ class RegistrationTest extends TestCase
             ->assertSessionHasErrors('whatsapp');
     }
 
+    #[DataProvider('weakPasswords')]
+    public function test_weak_passwords_are_rejected(string $password): void
+    {
+        $this->post(route('register.store'), $this->validInput(['password' => $password]))
+            ->assertSessionHasErrors('password');
+    }
+
+    /** @return array<string, array{string}> */
+    public static function weakPasswords(): array
+    {
+        return [
+            'too short' => ['Senh@12'],
+            'no uppercase' => ['senha@12'],
+            'no lowercase' => ['SENHA@12'],
+            'no number' => ['Senha@ab'],
+            'no symbol' => ['Senha123'],
+        ];
+    }
+
+    public function test_registration_is_limited_to_ten_attempts_per_minute_per_ip(): void
+    {
+        for ($attempt = 1; $attempt <= 10; $attempt++) {
+            $this->post(route('register.store'))->assertSessionHasErrors('store_name');
+        }
+
+        $this->post(route('register.store'), $this->validInput())->assertSessionHasErrors('email');
+        $this->assertDatabaseEmpty('users');
+
+        $this->withServerVariables(['REMOTE_ADDR' => '10.0.0.2'])
+            ->post(route('register.store'), $this->validInput())
+            ->assertSessionHasNoErrors();
+    }
+
     /**
      * @param  array<string, string>  $overrides
      * @return array<string, string>
