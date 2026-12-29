@@ -42,11 +42,11 @@ class MenuController extends StorefrontController
     public function product(Request $request, string $slug, string $product): Response
     {
         $store = $this->currentStore($request);
-        $found = $this->productsOnSale($store)
+        $found = $store->productsOnSale()
             ->where('public_id', $product)
             ->firstOrFail();
 
-        abort_unless($this->canBeOrdered($found), 404);
+        abort_unless($found->canBeOrdered(), 404);
 
         return Inertia::render('Product', [
             'store' => $this->storeProps($store),

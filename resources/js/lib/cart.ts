@@ -30,7 +30,15 @@ export function parseMoney(text: string): number | null {
     );
 }
 
-export function ruleLabel({ min_select: min, max_select: max }: OptionGroup) {
+/** 4200 -> "42,00", to fill an input that parseMoney reads back. */
+export function centsToInput(cents: number): string {
+    return (cents / 100).toFixed(2).replace('.', ',');
+}
+
+export function ruleLabel({
+    min_select: min,
+    max_select: max,
+}: Pick<OptionGroup, 'min_select' | 'max_select'>) {
     if (min === 0) {
         return `Opcional · até ${max}`;
     }
@@ -190,7 +198,7 @@ export function orderBlocker(
     }
 
     if (!store.is_open) {
-        return 'Loja fechada agora. Seu carrinho continua salvo.';
+        return `Loja fechada agora. ${store.opens_label ? `${store.opens_label}. ` : ''}Seu carrinho continua salvo.`;
     }
 
     if (lines.some(({ is_available }) => !is_available)) {

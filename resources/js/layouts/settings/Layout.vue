@@ -5,11 +5,21 @@ import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import { toUrl } from '@/lib/utils';
+import { edit as editHours } from '@/routes/hours';
 import { edit as editProfile } from '@/routes/profile';
 import { edit as editSecurity } from '@/routes/security';
+import { edit as editStore } from '@/routes/store';
 import type { NavItem } from '@/types';
 
 const sidebarNavItems: NavItem[] = [
+    {
+        title: 'Loja',
+        href: editStore(),
+    },
+    {
+        title: 'Horários',
+        href: editHours(),
+    },
     {
         title: 'Perfil',
         href: editProfile(),
@@ -27,7 +37,7 @@ const { isCurrentOrParentUrl } = useCurrentUrl();
     <div class="px-4 py-6">
         <Heading
             title="Configurações"
-            description="Gerencie seu perfil e sua conta"
+            description="Gerencie sua loja, seu perfil e sua conta"
         />
 
         <div class="flex flex-col lg:flex-row lg:space-x-12">

@@ -130,7 +130,9 @@ function add() {
                 v-if="!store.is_open"
                 class="t-body rounded-(--radius-md) bg-(--warning-bg) p-3 text-(--warning-ink)"
             >
-                Loja fechada agora. Você já pode montar seu carrinho.
+                Loja fechada agora.
+                {{ store.opens_label ? `${store.opens_label}.` : '' }} Você já
+                pode montar seu carrinho.
             </p>
 
             <section

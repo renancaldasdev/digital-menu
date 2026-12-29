@@ -19,7 +19,17 @@ declare module '@inertiajs/core' {
         sharedPageProps: {
             name: string;
             auth: Auth;
-            store: { name: string; menu_url: string } | null;
+            store: {
+                name: string;
+                menu_url: string;
+                logo_url: string | null;
+                /** The manual switch. */
+                is_open: boolean;
+                /** The switch and the business hours. */
+                is_open_now: boolean;
+                opens_label: string | null;
+                missing_to_sell: string | null;
+            } | null;
             sidebarOpen: boolean;
             [key: string]: unknown;
         };

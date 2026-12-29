@@ -58,6 +58,7 @@ class RegistrationTest extends TestCase
     {
         return [
             'empty' => [''],
+            'demo store' => ['demo'],
             'reserved' => ['app'],
             'uppercase' => ['Forno'],
             'trailing hyphen' => ['forno-'],

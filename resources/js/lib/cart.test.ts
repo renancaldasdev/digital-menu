@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vite-plus/test';
 import {
     addItem,
     cartLines,
+    centsToInput,
     groupError,
     orderBlocker,
     parseMoney,
@@ -145,11 +146,16 @@ describe('cart', () => {
         expect(parseMoney(text)).toBe(cents);
     });
 
+    it.each([0, 5, 4200, 123456])('fills an input with %s cents', (cents) => {
+        expect(parseMoney(centsToInput(cents))).toBe(cents);
+    });
+
     it('tells why the order cannot be sent', () => {
         const store = {
             name: 'Loja',
             brand_color: null,
             is_open: true,
+            opens_label: null,
             is_demo: false,
             min_order_cents: 5000,
         };

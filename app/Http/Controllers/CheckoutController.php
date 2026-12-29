@@ -225,10 +225,10 @@ class CheckoutController extends StorefrontController
      */
     private function pricedItems(Store $store, array $items): Collection
     {
-        $products = $this->productsOnSale($store)
+        $products = $store->productsOnSale()
             ->whereIn('public_id', array_column($items, 'product_id'))
             ->get()
-            ->filter($this->canBeOrdered(...))
+            ->filter(fn (Product $product) => $product->canBeOrdered())
             ->keyBy('public_id');
 
         return collect($items)->map(function (array $item) use ($products): array {

@@ -137,6 +137,9 @@ useEventListener('scroll', () => {
                     <StatusChip :variant="store.is_open ? 'success' : 'danger'">
                         {{ store.is_open ? 'Aberto agora' : 'Fechado agora' }}
                     </StatusChip>
+                    <span v-if="store.opens_label" class="cd-chip">{{
+                        store.opens_label
+                    }}</span>
                     <span v-if="minutes" class="cd-chip"
                         >{{ minutes }} min</span
                     >
@@ -203,7 +206,7 @@ useEventListener('scroll', () => {
                         v-for="category in categories"
                         :id="`category-${category.id}`"
                         :key="category.id"
-                        class="scroll-mt-16 px-4 pt-4"
+                        class="scroll-mt-16 px-4 pt-4 not-first:mt-4 not-first:border-t-8 not-first:border-line not-first:pt-6"
                     >
                         <h2 class="t-title">{{ category.name }}</h2>
                         <ul>
