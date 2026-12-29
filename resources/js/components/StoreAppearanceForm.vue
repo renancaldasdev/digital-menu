@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { useForm } from '@inertiajs/vue3';
 import { computed, onMounted, ref } from 'vue';
-import { updateAppearance } from '@/actions/App/Http/Controllers/Settings/StoreController';
 import Heading from '@/components/Heading.vue';
 import PhotoField from '@/components/PhotoField.vue';
 import { Button } from '@/components/ui/button';
+import { appearance as updateAppearance } from '@/routes/store';
 
 const props = defineProps<{
     appearance: {
@@ -76,7 +76,7 @@ function save() {
                     <input
                         id="brand_color"
                         type="color"
-                        class="h-(--touch-min) w-20 cursor-pointer rounded-(--radius-md) border border-line bg-surface p-1 focus-visible:outline-3 focus-visible:outline-(--focus)"
+                        class="h-(--touch-min) w-20 cursor-pointer rounded-md border border-line bg-surface p-1 focus-visible:outline-3 focus-visible:outline-(--focus)"
                         :value="color"
                         :aria-invalid="Boolean(form.errors.brand_color)"
                         aria-describedby="brand_color_help"

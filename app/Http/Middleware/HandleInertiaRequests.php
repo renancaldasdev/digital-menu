@@ -42,7 +42,8 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => [
-                'user' => $request->user(),
+                // The middleware loads the store into the user, and the whole record would go along.
+                'user' => $request->user()?->withoutRelations(),
             ],
             'store' => function () use ($request): ?array {
                 $store = $request->user()?->store;

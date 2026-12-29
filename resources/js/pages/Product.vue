@@ -128,7 +128,7 @@ function add() {
 
             <p
                 v-if="!store.is_open"
-                class="t-body rounded-(--radius-md) bg-(--warning-bg) p-3 text-(--warning-ink)"
+                class="t-body rounded-md bg-(--warning-bg) p-3 text-(--warning-ink)"
             >
                 Loja fechada agora.
                 {{ store.opens_label ? `${store.opens_label}.` : '' }} Você já
@@ -199,7 +199,7 @@ function add() {
                     maxlength="255"
                     rows="3"
                     placeholder="Ex.: sem cebola"
-                    class="t-body resize-none rounded-(--radius-md) border border-line bg-surface p-3 placeholder:text-ink-muted focus-visible:outline-3 focus-visible:outline-(--focus)"
+                    class="t-body resize-none rounded-md border border-line bg-surface p-3 placeholder:text-ink-muted focus-visible:outline-3 focus-visible:outline-(--focus)"
                 ></textarea>
             </label>
         </main>

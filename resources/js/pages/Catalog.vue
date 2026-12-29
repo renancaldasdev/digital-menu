@@ -2,15 +2,15 @@
 import { Head, Link, router } from '@inertiajs/vue3';
 import { Plus } from '@lucide/vue';
 import { computed, ref } from 'vue';
-import * as CategoryController from '@/actions/App/Http/Controllers/CategoryController';
-import * as ProductController from '@/actions/App/Http/Controllers/ProductController';
 import CategoryDialog from '@/components/CategoryDialog.vue';
 import ConfirmDelete from '@/components/ConfirmDelete.vue';
 import MoveButtons from '@/components/MoveButtons.vue';
 import ProductDialog from '@/components/ProductDialog.vue';
 import ToggleSwitch from '@/components/ToggleSwitch.vue';
 import { catalog } from '@/routes';
+import * as categoryRoutes from '@/routes/categories';
 import { index as optionGroups } from '@/routes/option-groups';
+import * as productRoutes from '@/routes/products';
 import type { LinkableOptionGroup, PanelCategory, PanelProduct } from '@/types';
 
 defineOptions({
@@ -37,7 +37,7 @@ const productCount = computed(() =>
 
 function setAvailable(product: PanelProduct, isActive: boolean) {
     router.patch(
-        ProductController.availability.url(product.id),
+        productRoutes.availability.url(product.id),
         { is_active: isActive },
         { preserveScroll: true },
     );
@@ -78,7 +78,7 @@ function setAvailable(product: PanelProduct, isActive: boolean) {
 
         <div
             v-if="categories.length === 0"
-            class="flex flex-col items-start gap-4 rounded-(--radius-xl) border border-line bg-surface p-6"
+            class="flex flex-col items-start gap-4 rounded-xl border border-line bg-surface p-6"
         >
             <div>
                 <h2 class="t-title">Monte o seu cardápio</h2>
@@ -132,7 +132,7 @@ function setAvailable(product: PanelProduct, isActive: boolean) {
                     <div class="flex flex-wrap items-center gap-2">
                         <MoveButtons
                             :name="`a categoria ${category.name}`"
-                            :url="CategoryController.move.url(category.id)"
+                            :url="categoryRoutes.move.url(category.id)"
                             :is-first="category.id === categories[0].id"
                             :is-last="category.id === categories.at(-1)?.id"
                         />
@@ -147,7 +147,7 @@ function setAvailable(product: PanelProduct, isActive: boolean) {
                         <ConfirmDelete
                             :title="`Excluir a categoria ${category.name}?`"
                             description="Esta ação não pode ser desfeita. Só dá para excluir uma categoria sem produtos."
-                            :url="CategoryController.destroy.url(category.id)"
+                            :url="categoryRoutes.destroy.url(category.id)"
                         >
                             <button
                                 type="button"
@@ -161,14 +161,14 @@ function setAvailable(product: PanelProduct, isActive: boolean) {
 
                 <p
                     v-if="category.products.length === 0"
-                    class="t-body rounded-(--radius-xl) border border-line bg-surface p-6 text-ink-muted"
+                    class="t-body rounded-xl border border-line bg-surface p-6 text-ink-muted"
                 >
                     Nenhum produto em {{ category.name }}. Use “Novo produto”
                     para adicionar o primeiro.
                 </p>
                 <div
                     v-else
-                    class="overflow-x-auto rounded-(--radius-xl) border border-line bg-surface"
+                    class="overflow-x-auto rounded-xl border border-line bg-surface"
                 >
                     <table
                         class="t-body w-full min-w-3xl table-fixed text-left"
@@ -205,16 +205,16 @@ function setAvailable(product: PanelProduct, isActive: boolean) {
                                             :src="product.image_url"
                                             :alt="product.name"
                                             loading="lazy"
-                                            class="size-(--touch-min) shrink-0 rounded-(--radius-sm) object-cover"
+                                            class="size-(--touch-min) shrink-0 rounded-sm object-cover"
                                         />
                                         <span
                                             v-else
-                                            class="t-micro flex size-(--touch-min) shrink-0 items-center justify-center rounded-(--radius-sm) bg-(--sand) text-ink-muted"
+                                            class="t-micro flex size-(--touch-min) shrink-0 items-center justify-center rounded-sm bg-(--sand) text-ink-muted"
                                             >Foto</span
                                         >
                                         <div class="min-w-0">
                                             <p
-                                                class="t-body-strong break-words"
+                                                class="t-body-strong wrap-break-word"
                                             >
                                                 {{ product.name }}
                                             </p>
@@ -271,9 +271,7 @@ function setAvailable(product: PanelProduct, isActive: boolean) {
                                     <MoveButtons
                                         :name="product.name"
                                         :url="
-                                            ProductController.move.url(
-                                                product.id,
-                                            )
+                                            productRoutes.move.url(product.id)
                                         "
                                         :is-first="position === 0"
                                         :is-last="
@@ -302,7 +300,7 @@ function setAvailable(product: PanelProduct, isActive: boolean) {
                                             :title="`Excluir ${product.name}?`"
                                             description="O produto sai do cardápio e não pode ser recuperado. Os pedidos antigos não mudam. Se for só por hoje, use o botão Disponível."
                                             :url="
-                                                ProductController.destroy.url(
+                                                productRoutes.destroy.url(
                                                     product.id,
                                                 )
                                             "

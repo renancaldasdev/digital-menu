@@ -10,7 +10,7 @@ defineEmits<{ change: [checked: boolean] }>();
         :aria-checked="checked"
         :aria-label="label"
         :disabled="disabled"
-        class="group flex size-(--touch-min) shrink-0 cursor-pointer items-center rounded-(--radius-sm) focus-visible:outline-3 focus-visible:outline-(--focus) disabled:opacity-60"
+        class="group flex size-(--touch-min) shrink-0 cursor-pointer items-center rounded-sm focus-visible:outline-3 focus-visible:outline-(--focus) disabled:opacity-60"
         @click="$emit('change', !checked)"
     >
         <span

@@ -2,58 +2,34 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers;
+namespace App\Services;
 
 use App\Enums\FulfillmentType;
-use App\Enums\OrderStatus;
-use App\Http\Requests\StoreOrderRequest;
 use App\Models\DeliveryZone;
 use App\Models\Order;
-use App\Models\OrderItem;
+use App\Models\OrderItemOption;
 use App\Models\Product;
 use App\Models\Store;
 use App\Support\Money;
 use Closure;
 use Illuminate\Database\UniqueConstraintViolationException;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use Inertia\Inertia;
-use Inertia\Response;
 
-class CheckoutController extends StorefrontController
+class CheckoutService
 {
-    public function create(Request $request): Response
+    /**
+     * The same order_id twice is the same order. In the demo store the order is returned complete, but nothing is saved.
+     *
+     * @param  array<string, mixed>  $data  validated by StoreOrderRequest
+     */
+    public function placeOrder(Store $store, array $data): Order
     {
-        $store = $this->currentStore($request);
+        $existing = $store->orders()->where('public_id', $data['order_id'])->first();
 
-        return Inertia::render('Checkout', [
-            'store' => [
-                ...$this->storeProps($store),
-                'accepts_delivery' => $store->accepts_delivery,
-                'accepts_pickup' => $store->accepts_pickup,
-            ],
-            // Sent back with the order: the same id twice is the same order, not a new one.
-            'orderId' => (string) Str::ulid(),
-            'products' => $this->catalogProducts($store),
-            'zones' => $store->deliveryZones()->active()->orderBy('name')->get()->map(fn (DeliveryZone $zone) => [
-                'id' => $zone->public_id,
-                'name' => $zone->name,
-                'fee_cents' => $zone->fee_cents,
-            ]),
-        ]);
-    }
-
-    public function store(StoreOrderRequest $request): RedirectResponse
-    {
-        $store = $this->currentStore($request);
-        $data = $request->validated();
-
-        if ($store->orders()->where('public_id', $data['order_id'])->exists()) {
-            return $this->redirectToOrder($store, $data['order_id']);
+        if ($existing !== null) {
+            return $existing;
         }
 
         $isDelivery = $data['fulfillment_type'] === FulfillmentType::Delivery->value;
@@ -78,89 +54,32 @@ class CheckoutController extends StorefrontController
             $this->fail('change_for_cents', 'O troco precisa ser para um valor maior que o total.');
         }
 
-        $place = fn (): Order => $this->placeOrder($store, $data, $items, $zone, $subtotal, $total);
+        $create = fn (): Order => $this->createOrder($store, $data, $items, $zone, $subtotal, $total);
 
         if ($store->isDemo()) {
-            $request->session()->put('simulated_order', [
-                'id' => $data['order_id'],
-                'props' => $this->simulate(fn (): array => $this->orderProps($store, $place())),
-            ]);
-
-            return $this->redirectToOrder($store, $data['order_id']);
+            return $this->simulate($create);
         }
 
         try {
-            $place();
+            return $create();
         } catch (UniqueConstraintViolationException $exception) {
             // Two clicks at the same time: the other request saved this order.
-            throw_unless($store->orders()->where('public_id', $data['order_id'])->exists(), $exception);
+            return $store->orders()->where('public_id', $data['order_id'])->first() ?? throw $exception;
         }
-
-        return $this->redirectToOrder($store, $data['order_id']);
-    }
-
-    /** The link opens without login, so it never shows the phone or the address. */
-    public function show(Request $request, string $slug, string $order): Response
-    {
-        $store = $this->currentStore($request);
-        $simulated = $request->session()->get('simulated_order');
-
-        if ($store->isDemo() && ($simulated['id'] ?? null) === $order) {
-            return Inertia::render('Order', [
-                'store' => $this->storeProps($store),
-                'order' => $simulated['props'],
-                'whatsappUrl' => null,
-            ]);
-        }
-
-        $found = $store->orders()->where('public_id', $order)->firstOrFail();
-        $whatsapp = (string) preg_replace('/\D+/', '', $store->whatsapp);
-
-        return Inertia::render('Order', [
-            'store' => $this->storeProps($store),
-            'order' => $this->orderProps($store, $found),
-            'whatsappUrl' => 'https://wa.me/'.(strlen($whatsapp) <= 11 ? '55' : '').$whatsapp
-                .'?text='.rawurlencode("Olá! Fiz o pedido #{$found->number} pelo cardápio."),
-        ]);
-    }
-
-    /** @return array<string, mixed> */
-    private function orderProps(Store $store, Order $order): array
-    {
-        $isDelivery = $order->fulfillment_type === FulfillmentType::Delivery;
-
-        return [
-            'number' => $order->number,
-            'status' => $order->status->label(),
-            'status_variant' => $order->status->chipVariant(),
-            'is_pending' => $order->status === OrderStatus::Pending,
-            'is_cancelled' => $order->status === OrderStatus::Cancelled,
-            'is_finished' => $order->status->isFinal(),
-            'fulfillment' => $order->fulfillment_type->label(),
-            'minutes' => $isDelivery ? $store->delivery_time_minutes : $store->pickup_time_minutes,
-            'payment' => $order->payment_method->label().($isDelivery ? ' na entrega' : ' na retirada'),
-            'items' => $order->items()->with('options')->get()->map(fn (OrderItem $item) => [
-                'summary' => $item->summary(),
-                'notes' => $item->notes,
-                'total' => Money::format($item->total_cents),
-            ])->all(),
-            'delivery_fee' => $isDelivery ? Money::format($order->delivery_fee_cents) : null,
-            'total' => Money::format($order->total_cents),
-        ];
     }
 
     /**
      * Runs the real thing and undoes it, so the demo behaves like any store but saves nothing.
      *
-     * @param  Closure(): array<string, mixed>  $callback
-     * @return array<string, mixed>
+     * @param  Closure(): Order  $create
      */
-    private function simulate(Closure $callback): array
+    private function simulate(Closure $create): Order
     {
         DB::beginTransaction();
 
         try {
-            return $callback();
+            // Loaded now, because the items are gone after the rollback.
+            return $create()->load('items.options');
         } finally {
             DB::rollBack();
         }
@@ -170,7 +89,7 @@ class CheckoutController extends StorefrontController
      * @param  array<string, mixed>  $data
      * @param  Collection<int, array{attributes: array{product_id: int, product_name: string, unit_price_cents: int, quantity: int, total_cents: int, notes: string|null}, options: list<array{option_id: int, group_name: string, option_name: string, price_cents: int}>}>  $items
      */
-    private function placeOrder(Store $store, array $data, Collection $items, ?DeliveryZone $zone, int $subtotal, int $total): Order
+    private function createOrder(Store $store, array $data, Collection $items, ?DeliveryZone $zone, int $subtotal, int $total): Order
     {
         return DB::transaction(function () use ($store, $data, $items, $zone, $subtotal, $total): Order {
             // The phone is not verified, so an existing customer keeps the name. The order has its own copy.
@@ -198,9 +117,18 @@ class CheckoutController extends StorefrontController
             ]);
             $order->forceFill(['public_id' => $data['order_id']])->save();
 
+            $options = [];
+
             foreach ($items as $item) {
-                $order->items()->create($item['attributes'])->options()->createMany($item['options']);
+                $itemId = $order->items()->create($item['attributes'])->id;
+
+                foreach ($item['options'] as $option) {
+                    $options[] = ['order_item_id' => $itemId, ...$option];
+                }
             }
+
+            // One query for all: the store row stays locked until the end of this transaction.
+            OrderItemOption::insert($options);
 
             return $order;
         });
@@ -282,11 +210,6 @@ class CheckoutController extends StorefrontController
 
         // Different when an option is repeated, paused or from another product.
         return count($chosen) === count($optionIds) ? $chosen : null;
-    }
-
-    private function redirectToOrder(Store $store, string $publicId): RedirectResponse
-    {
-        return to_route('menu.order', [$store->slug, $publicId]);
     }
 
     private function fail(string $field, string $message): never

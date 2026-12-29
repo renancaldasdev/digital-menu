@@ -1,17 +1,13 @@
 <script setup lang="ts">
 import { Head, router } from '@inertiajs/vue3';
 import { Plus } from '@lucide/vue';
-import {
-    availability,
-    destroy,
-    move,
-} from '@/actions/App/Http/Controllers/OptionGroupController';
 import ConfirmDelete from '@/components/ConfirmDelete.vue';
 import MoveButtons from '@/components/MoveButtons.vue';
 import OptionGroupDialog from '@/components/OptionGroupDialog.vue';
 import ToggleSwitch from '@/components/ToggleSwitch.vue';
 import { ruleLabel } from '@/lib/cart';
-import { index } from '@/routes/option-groups';
+import { destroy, index, move } from '@/routes/option-groups';
+import { availability } from '@/routes/options';
 import type { LinkableCategory, PanelOptionGroup } from '@/types';
 
 defineOptions({
@@ -66,7 +62,7 @@ function usageLabel({ product_ids: ids }: PanelOptionGroup) {
 
         <div
             v-if="groups.length === 0"
-            class="flex flex-col items-start gap-4 rounded-(--radius-xl) border border-line bg-surface p-6"
+            class="flex flex-col items-start gap-4 rounded-xl border border-line bg-surface p-6"
         >
             <div>
                 <h2 class="t-title">Crie o primeiro grupo</h2>
@@ -85,14 +81,14 @@ function usageLabel({ product_ids: ids }: PanelOptionGroup) {
         <section
             v-for="(group, position) in groups"
             :key="group.id"
-            class="rounded-(--radius-xl) border border-line bg-surface"
+            class="rounded-xl border border-line bg-surface"
             :aria-label="`Grupo ${group.name}`"
         >
             <div
                 class="flex flex-wrap items-center justify-between gap-3 border-b border-line p-4"
             >
                 <div class="min-w-0">
-                    <h2 class="t-title break-words">{{ group.name }}</h2>
+                    <h2 class="t-title wrap-break-word">{{ group.name }}</h2>
                     <p class="t-caption text-ink-muted">
                         {{ ruleLabel(group) }} · {{ usageLabel(group) }}
                     </p>
@@ -149,7 +145,7 @@ function usageLabel({ product_ids: ids }: PanelOptionGroup) {
                         :label="`${option.name} disponível`"
                         @change="setAvailable(option.id, $event)"
                     />
-                    <span class="min-w-0 flex-1 break-words">{{
+                    <span class="min-w-0 flex-1 wrap-break-word">{{
                         option.name
                     }}</span>
                     <span v-if="!option.is_active" class="cd-chip"

@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { Head, useForm } from '@inertiajs/vue3';
-import { update } from '@/actions/App/Http/Controllers/Settings/StoreController';
 import CheckoutField from '@/components/CheckoutField.vue';
 import Heading from '@/components/Heading.vue';
 import StoreAppearanceForm from '@/components/StoreAppearanceForm.vue';
 import { Button } from '@/components/ui/button';
-import { edit } from '@/routes/store';
+import { edit, update } from '@/routes/store';
 
 type Field =
     | 'name'

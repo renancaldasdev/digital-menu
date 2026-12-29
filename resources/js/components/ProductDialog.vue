@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import { Link, useForm } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
-import {
-    store,
-    update,
-} from '@/actions/App/Http/Controllers/ProductController';
 import CheckoutField from '@/components/CheckoutField.vue';
 import PhotoField from '@/components/PhotoField.vue';
 import { Button } from '@/components/ui/button';
@@ -20,6 +16,7 @@ import {
 } from '@/components/ui/dialog';
 import { centsToInput, parseMoney, ruleLabel } from '@/lib/cart';
 import { index as optionGroupsPage } from '@/routes/option-groups';
+import { store, update } from '@/routes/products';
 import type { LinkableOptionGroup, PanelCategory, PanelProduct } from '@/types';
 
 const props = defineProps<{
@@ -177,14 +174,14 @@ function save() {
                             v-model="form.option_group_ids"
                             type="checkbox"
                             :value="group.id"
-                            class="size-5 shrink-0 accent-(--brand)"
+                            class="size-5 shrink-0 accent-brand"
                         />
                         <span class="min-w-0">
-                            <span class="t-body block break-words">{{
+                            <span class="t-body block wrap-break-word">{{
                                 group.name
                             }}</span>
                             <span
-                                class="t-caption block break-words text-ink-muted"
+                                class="t-caption block wrap-break-word text-ink-muted"
                                 >{{ ruleLabel(group) }} ·
                                 {{ group.options.join(', ') }}</span
                             >

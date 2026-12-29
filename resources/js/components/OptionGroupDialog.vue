@@ -2,10 +2,6 @@
 import { useForm } from '@inertiajs/vue3';
 import { ArrowDown, ArrowUp, Plus, X } from '@lucide/vue';
 import { computed, ref } from 'vue';
-import {
-    store,
-    update,
-} from '@/actions/App/Http/Controllers/OptionGroupController';
 import CheckoutField from '@/components/CheckoutField.vue';
 import { Button } from '@/components/ui/button';
 import {
@@ -19,6 +15,7 @@ import {
     DialogTrigger,
 } from '@/components/ui/dialog';
 import { centsToInput, formatMoney, parseMoney } from '@/lib/cart';
+import { store, update } from '@/routes/option-groups';
 import type { LinkableCategory, PanelOptionGroup } from '@/types';
 
 const props = defineProps<{
@@ -354,9 +351,9 @@ function save() {
                                     v-model="form.product_ids"
                                     type="checkbox"
                                     :value="product.id"
-                                    class="size-5 shrink-0 accent-(--brand)"
+                                    class="size-5 shrink-0 accent-brand"
                                 />
-                                <span class="min-w-0 break-words">{{
+                                <span class="min-w-0 wrap-break-word">{{
                                     product.name
                                 }}</span>
                             </label>

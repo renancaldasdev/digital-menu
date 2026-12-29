@@ -2,11 +2,10 @@
 import { Head, useForm } from '@inertiajs/vue3';
 import { Plus, X } from '@lucide/vue';
 import { computed } from 'vue';
-import { update } from '@/actions/App/Http/Controllers/Settings/BusinessHourController';
 import CheckoutField from '@/components/CheckoutField.vue';
 import Heading from '@/components/Heading.vue';
 import { Button } from '@/components/ui/button';
-import { edit } from '@/routes/hours';
+import { edit, update } from '@/routes/hours';
 
 type Shift = { opens_at: string; closes_at: string };
 
@@ -123,7 +122,7 @@ function save() {
 
             <ul
                 v-if="form.follows_hours"
-                class="rounded-(--radius-xl) border border-line bg-surface"
+                class="rounded-xl border border-line bg-surface"
             >
                 <li
                     v-for="day in form.days"
@@ -138,7 +137,7 @@ function save() {
                         >
                             <input
                                 type="checkbox"
-                                class="size-5 accent-(--brand)"
+                                class="size-5 accent-brand"
                                 :checked="day.shifts.length > 0"
                                 @change="
                                     setShifts(

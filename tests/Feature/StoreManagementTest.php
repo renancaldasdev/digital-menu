@@ -42,6 +42,13 @@ it('does not open a store where nobody could finish an order', function (Closure
         addProductOnSale($store);
         $store->products()->update(['is_active' => false]);
     }],
+    'required group without enough active options' => [function (Store $store) {
+        addProductOnSale($store);
+        $group = $store->optionGroups()->create(['name' => 'Tamanho', 'min_select' => 2, 'max_select' => 2]);
+        $group->options()->create(['store_id' => $store->id, 'name' => 'P', 'price_cents' => 0]);
+        $group->options()->create(['store_id' => $store->id, 'name' => 'G', 'price_cents' => 0, 'is_active' => false]);
+        $store->products()->sole()->optionGroups()->attach($group);
+    }],
     'only delivery, without neighborhoods' => [function (Store $store) {
         addProductOnSale($store);
         $store->update(['accepts_pickup' => false]);
@@ -56,6 +63,23 @@ it('warns when an open store can no longer sell, and still lets it close', funct
     $this->patch(route('store.status'), ['is_open' => false]);
 
     expect($this->store->fresh()->is_open)->toBeFalse();
+});
+
+it('opens a store whose product has optional or complete groups', function () {
+    addProductOnSale($this->store);
+    foreach ([['Extras', 0], ['Tamanho', 1]] as [$name, $min]) {
+        $group = $this->store->optionGroups()->create(['name' => $name, 'min_select' => $min, 'max_select' => 1]);
+        $this->store->products()->sole()->optionGroups()->attach($group);
+    }
+    $group->options()->create(['store_id' => $this->store->id, 'name' => 'G', 'price_cents' => 0]);
+
+    $this->patch(route('store.status'), ['is_open' => true])->assertInertiaFlashMissing('toast');
+
+    expect($this->store->fresh()->is_open)->toBeTrue();
+});
+
+it('does not send the whole store record together with the user', function () {
+    $this->get(route('catalog'))->assertInertia(fn (Assert $page) => $page->has('auth.user.id')->missing('auth.user.store'));
 });
 
 it('manages the neighborhoods of the own store only', function () {

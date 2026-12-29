@@ -59,16 +59,14 @@ function remove(key: string) {
 
         <main class="flex flex-col gap-3 px-4 pb-12">
             <template v-if="lines.length">
-                <ul
-                    class="rounded-(--radius-xl) border border-line bg-surface px-4"
-                >
+                <ul class="rounded-xl border border-line bg-surface px-4">
                     <li
                         v-for="line in lines"
                         :key="line.key"
                         class="flex flex-col gap-2 border-b border-line py-4 last:border-b-0"
                     >
                         <div class="flex items-start justify-between gap-3">
-                            <h2 class="t-product-name min-w-0 break-words">
+                            <h2 class="t-product-name min-w-0 wrap-break-word">
                                 {{ line.name }}
                             </h2>
                             <span
@@ -88,7 +86,7 @@ function remove(key: string) {
                         </p>
                         <p
                             v-if="line.item.notes"
-                            class="t-caption break-words text-ink-muted"
+                            class="t-caption wrap-break-word text-ink-muted"
                         >
                             Obs.: {{ line.item.notes }}
                         </p>

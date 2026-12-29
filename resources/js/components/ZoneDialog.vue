@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import { useForm } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
-import {
-    storeZone,
-    updateZone,
-} from '@/actions/App/Http/Controllers/DeliveryController';
 import CheckoutField from '@/components/CheckoutField.vue';
 import { Button } from '@/components/ui/button';
 import {
@@ -18,6 +14,7 @@ import {
     DialogTrigger,
 } from '@/components/ui/dialog';
 import { centsToInput, parseMoney } from '@/lib/cart';
+import { store, update } from '@/routes/delivery/zones';
 import type { PanelZone } from '@/types';
 
 const props = defineProps<{ zone?: PanelZone }>();
@@ -37,7 +34,7 @@ function save() {
         name,
         fee_cents: parseMoney(fee),
         is_active: props.zone?.is_active ?? true,
-    })).submit(props.zone ? updateZone(props.zone.id) : storeZone(), {
+    })).submit(props.zone ? update(props.zone.id) : store(), {
         preserveScroll: true,
         preserveState: true,
         onSuccess: () => (isOpen.value = false),

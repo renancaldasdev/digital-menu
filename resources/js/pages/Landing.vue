@@ -172,7 +172,7 @@ const sampleOrders = [
                     <section
                         v-if="demoUrl && demoLogin"
                         aria-labelledby="demo-title"
-                        class="flex w-full max-w-lg flex-col gap-3 rounded-(--radius-xl) border border-line bg-surface p-5"
+                        class="flex w-full max-w-lg flex-col gap-3 rounded-xl border border-line bg-surface p-5"
                     >
                         <h2 id="demo-title" class="t-title">
                             Como testar a demonstração
@@ -257,13 +257,13 @@ const sampleOrders = [
                                     }}</span>
                                 </div>
                                 <span
-                                    class="t-micro flex size-13 shrink-0 items-center justify-center rounded-(--radius-md) bg-sand text-ink-muted"
+                                    class="t-micro flex size-13 shrink-0 items-center justify-center rounded-md bg-sand text-ink-muted"
                                     >Foto</span
                                 >
                             </li>
                         </ul>
                         <div
-                            class="t-body-strong mx-3 mt-auto mb-3 flex h-11 shrink-0 items-center justify-between rounded-(--radius-md) bg-brand px-3.5 text-on-brand"
+                            class="t-body-strong mx-3 mt-auto mb-3 flex h-11 shrink-0 items-center justify-between rounded-md bg-brand px-3.5 text-on-brand"
                         >
                             <span>2 itens</span><span>Ver carrinho</span>
                         </div>
@@ -282,7 +282,7 @@ const sampleOrders = [
                     <li
                         v-for="(step, index) in steps"
                         :key="step.title"
-                        class="flex flex-col items-start gap-3 rounded-(--radius-xl) border border-line bg-surface p-6"
+                        class="flex flex-col items-start gap-3 rounded-xl border border-line bg-surface p-6"
                     >
                         <span
                             class="t-product-name flex size-10 items-center justify-center rounded-full bg-brand text-on-brand"
@@ -311,10 +311,10 @@ const sampleOrders = [
                     <li
                         v-for="feature in features"
                         :key="feature.title"
-                        class="flex items-start gap-4 rounded-(--radius-xl) border border-line bg-surface p-5"
+                        class="flex items-start gap-4 rounded-xl border border-line bg-surface p-5"
                     >
                         <span
-                            class="flex size-11 shrink-0 items-center justify-center rounded-(--radius-lg) bg-brand-tint text-brand-tint-ink"
+                            class="flex size-11 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-brand-tint-ink"
                         >
                             <component
                                 :is="feature.icon"

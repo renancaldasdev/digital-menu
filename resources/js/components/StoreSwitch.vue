@@ -46,7 +46,7 @@ function change(isOpen: boolean) {
 <template>
     <div
         v-if="store"
-        class="flex items-center justify-between gap-2 rounded-(--radius-md) border border-line bg-canvas p-3 group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:p-0"
+        class="flex items-center justify-between gap-2 rounded-md border border-line bg-canvas p-3 group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:p-0"
     >
         <div class="min-w-0 group-data-[collapsible=icon]:hidden">
             <p class="t-label">{{ label }}</p>

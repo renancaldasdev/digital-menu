@@ -107,18 +107,18 @@ useEventListener('scroll', () => {
             </div>
 
             <header
-                class="relative mx-4 -mt-11 flex flex-col gap-3 rounded-(--radius-xl) border border-line bg-surface p-4"
+                class="relative mx-4 -mt-11 flex flex-col gap-3 rounded-xl border border-line bg-surface p-4"
             >
                 <div class="flex items-center gap-3">
                     <img
                         v-if="store.logo_url"
                         :src="store.logo_url"
                         alt=""
-                        class="size-14 shrink-0 rounded-(--radius-lg) object-contain"
+                        class="size-14 shrink-0 rounded-lg object-contain"
                     />
                     <div
                         v-else
-                        class="t-title-lg flex size-14 shrink-0 items-center justify-center rounded-(--radius-lg) bg-brand-tint text-brand-tint-ink"
+                        class="t-title-lg flex size-14 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-brand-tint-ink"
                         aria-hidden="true"
                     >
                         {{ store.name.charAt(0) }}
