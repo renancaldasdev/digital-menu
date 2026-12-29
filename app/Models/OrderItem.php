@@ -15,6 +15,14 @@ class OrderItem extends Model
         'order_id', 'product_id', 'product_name', 'unit_price_cents', 'quantity', 'total_cents', 'notes',
     ];
 
+    /** "2× Margherita · Grande · Catupiry" */
+    public function summary(): string
+    {
+        return collect(["{$this->quantity}× {$this->product_name}"])
+            ->concat($this->options->pluck('option_name'))
+            ->join(' · ');
+    }
+
     /** @return BelongsTo<Order, $this> */
     public function order(): BelongsTo
     {

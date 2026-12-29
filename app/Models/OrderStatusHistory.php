@@ -12,7 +12,7 @@ class OrderStatusHistory extends Model
 {
     public const UPDATED_AT = null; // the table only has created_at
 
-    protected $fillable = ['order_id', 'status'];
+    protected $fillable = ['order_id', 'status', 'reason'];
 
     /** @return array<string, string> */
     protected function casts(): array

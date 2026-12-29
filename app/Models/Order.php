@@ -9,6 +9,7 @@ use App\Enums\OrderStatus;
 use App\Enums\PaymentMethod;
 use App\Enums\PaymentStatus;
 use App\Models\Concerns\BelongsToStore;
+use App\Models\Concerns\HasPublicId;
 use Database\Factories\OrderFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -16,7 +17,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use InvalidArgumentException;
 
 /**
@@ -28,7 +28,7 @@ use InvalidArgumentException;
 class Order extends Model
 {
     /** @use HasFactory<OrderFactory> */
-    use BelongsToStore, HasFactory;
+    use BelongsToStore, HasFactory, HasPublicId;
 
     /** Mirrors the database defaults: the created hook reads the status before any refresh. */
     protected $attributes = [
@@ -56,19 +56,9 @@ class Order extends Model
 
     protected static function booted(): void
     {
-        static::creating(function (Order $order) {
-            $order->public_id ??= (string) Str::ulid();
-        });
-
         static::created(function (Order $order) {
             $order->statusHistories()->create(['status' => $order->status]);
         });
-    }
-
-    /** Public tracking URL uses the ULID, never the sequential id. */
-    public function getRouteKeyName(): string
-    {
-        return 'public_id';
     }
 
     /** @return BelongsTo<Customer, $this> */
@@ -102,15 +92,32 @@ class Order extends Model
         $query->whereNotIn('status', [OrderStatus::Completed->value, OrderStatus::Cancelled->value]);
     }
 
-    public function transitionTo(OrderStatus $to): void
+    /** The step the merchant takes next. Pickup orders have no courier. Null when the order is finished. */
+    public function nextStatus(): ?OrderStatus
     {
-        if (! $this->status->canTransitionTo($to)) {
-            throw new InvalidArgumentException("Invalid transition: {$this->status->value} -> {$to->value}");
-        }
+        return match ($this->status) {
+            OrderStatus::Pending => OrderStatus::Confirmed,
+            OrderStatus::Confirmed => OrderStatus::Preparing,
+            OrderStatus::Preparing => $this->fulfillment_type === FulfillmentType::Pickup
+                ? OrderStatus::Completed
+                : OrderStatus::OutForDelivery,
+            OrderStatus::OutForDelivery => OrderStatus::Completed,
+            OrderStatus::Completed, OrderStatus::Cancelled => null,
+        };
+    }
 
-        DB::transaction(function () use ($to) {
+    public function transitionTo(OrderStatus $to, ?string $reason = null): void
+    {
+        DB::transaction(function () use ($to, $reason) {
+            // Two screens may act on the same order: check the saved status, not the one loaded before.
+            $current = static::query()->whereKey($this->getKey())->lockForUpdate()->firstOrFail()->status;
+
+            if (! $current->canTransitionTo($to)) {
+                throw new InvalidArgumentException("Invalid transition: {$current->value} -> {$to->value}");
+            }
+
             $this->update(['status' => $to]);
-            $this->statusHistories()->create(['status' => $to]);
+            $this->statusHistories()->create(['status' => $to, 'reason' => $reason]);
         });
     }
 }

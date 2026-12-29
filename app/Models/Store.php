@@ -6,6 +6,7 @@ namespace App\Models;
 
 use Carbon\CarbonInterface;
 use Database\Factories\StoreFactory;
+use Database\Seeders\DemoStoreSeeder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -88,6 +89,12 @@ class Store extends Model
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class);
+    }
+
+    /** Public example linked from the landing page. Nobody works there, so its orders are never saved. */
+    public function isDemo(): bool
+    {
+        return $this->slug === DemoStoreSeeder::SLUG;
     }
 
     /** Manual switch AND inside a business-hours shift (no shifts registered = only the switch counts). */

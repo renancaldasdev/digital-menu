@@ -60,4 +60,25 @@ class DashboardTest extends TestCase
             ->where('columns.0.orders.0.total', 'R$ 42,00')
         );
     }
+
+    public function test_dashboard_shows_what_the_store_needs_to_deliver_and_charge()
+    {
+        $order = Order::factory()->create([
+            'customer_name' => 'Ana Souza', 'customer_phone' => '11912345678',
+            'address_street' => 'Rua das Flores, 120', 'address_complement' => 'Apto 3', 'address_neighborhood' => 'Centro',
+            'change_for_cents' => 10000,
+        ]);
+        $order->items()->create([
+            'product_name' => 'Margherita', 'unit_price_cents' => 4200, 'quantity' => 1, 'total_cents' => 4200, 'notes' => 'sem cebola',
+        ]);
+
+        $this->actingAs($order->store->owner)->get(route('dashboard'))->assertInertia(fn (Assert $page) => $page
+            ->where('columns.0.orders.0.items.0', '1× Margherita · Obs.: sem cebola')
+            ->where('columns.0.orders.0.details', [
+                'Ana Souza · 11912345678',
+                'Rua das Flores, 120, Apto 3, Centro',
+                'Dinheiro · troco para R$ 100,00',
+            ])
+        );
+    }
 }

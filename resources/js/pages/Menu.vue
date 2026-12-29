@@ -1,17 +1,18 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 import { useEventListener } from '@vueuse/core';
 import { computed, ref } from 'vue';
 import ProductRow from '@/components/ProductRow.vue';
 import StatusChip from '@/components/StatusChip.vue';
-import type { MenuCategory } from '@/types';
+import { useCart } from '@/composables/useCart';
+import StoreLayout from '@/layouts/StoreLayout.vue';
+import { cartLines, formatMoney, subtotalCents } from '@/lib/cart';
+import { smoothScrollTo } from '@/lib/storeNavigation';
+import type { MenuCategory, PublicStore } from '@/types';
 
 const props = defineProps<{
-    store: {
-        name: string;
+    store: PublicStore & {
         description: string | null;
-        brand_color: string | null;
-        is_open: boolean;
         accepts_delivery: boolean;
         accepts_pickup: boolean;
         delivery_fee: string | null;
@@ -24,6 +25,19 @@ const props = defineProps<{
     categories: MenuCategory[];
 }>();
 
+const cart = useCart();
+const itemCount = computed(() =>
+    cart.value.reduce((total, item) => total + item.quantity, 0),
+);
+const subtotal = computed(() =>
+    subtotalCents(
+        cartLines(
+            cart.value,
+            props.categories.flatMap(({ products }) => products),
+        ),
+    ),
+);
+
 const isDelivery = ref(props.store.accepts_delivery);
 const minutes = computed(() =>
     isDelivery.value
@@ -33,23 +47,31 @@ const minutes = computed(() =>
 
 const nav = ref<HTMLElement>();
 const activeId = ref(props.categories[0]?.id);
-let jumpedTo: number | null = null;
+let tapped = false;
 
-const section = (id: number) => document.getElementById(`category-${id}`);
+const section = (id: string) => document.getElementById(`category-${id}`);
 
-function goTo(id: number) {
-    section(id)?.scrollIntoView();
+function goTo(id: string) {
+    const target = section(id);
+
+    if (target) {
+        smoothScrollTo(target);
+    }
+
     activeId.value = id;
-    jumpedTo = window.scrollY;
+    tapped = true;
 }
 
+useEventListener(['wheel', 'touchmove', 'keydown', 'mousedown'], () => {
+    tapped = false;
+});
+
 useEventListener('scroll', () => {
-    // The last categories may not reach the top, so a tap wins until the next scroll.
-    if (window.scrollY === jumpedTo) {
+    // The last categories may not reach the top, so a tap wins until the customer scrolls.
+    if (tapped) {
         return;
     }
 
-    jumpedTo = null;
     const top = (nav.value?.getBoundingClientRect().bottom ?? 0) + 24;
     activeId.value = (
         props.categories.findLast(
@@ -70,13 +92,8 @@ useEventListener('scroll', () => {
         />
     </Head>
 
-    <div
-        class="min-h-svh bg-canvas text-ink"
-        :style="
-            store.brand_color ? { '--brand': store.brand_color } : undefined
-        "
-    >
-        <div class="mx-auto max-w-160 pb-12">
+    <StoreLayout :brand-color="store.brand_color">
+        <div :class="cart.length ? 'pb-28' : 'pb-12'">
             <div
                 class="t-caption flex h-37.5 items-center justify-center bg-sand text-ink-muted"
             >
@@ -200,5 +217,21 @@ useEventListener('scroll', () => {
                 </main>
             </template>
         </div>
-    </div>
+
+        <div
+            v-if="cart.length"
+            class="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-canvas"
+        >
+            <div class="mx-auto max-w-160 px-4 pt-3 pb-4">
+                <Link href="/cart" class="cd-btn cd-btn--cart">
+                    <span class="cd-count"
+                        >{{ itemCount }}
+                        {{ itemCount === 1 ? 'item' : 'itens' }}</span
+                    >
+                    <span>Ver carrinho</span>
+                    <span>{{ formatMoney(subtotal) }}</span>
+                </Link>
+            </div>
+        </div>
+    </StoreLayout>
 </template>

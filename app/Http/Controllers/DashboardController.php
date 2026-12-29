@@ -65,10 +65,38 @@ class DashboardController extends Controller
                 $order->fulfillment_type->label(),
                 $order->address_neighborhood,
             ])->filter()->join(' · '),
-            'items' => $order->items->map(fn (OrderItem $item) => collect(["{$item->quantity}× {$item->product_name}"])
-                ->concat($item->options->pluck('option_name'))
-                ->join(' · ')),
+            'items' => $order->items->map(fn (OrderItem $item) => $item->summary().($item->notes ? " · Obs.: {$item->notes}" : '')),
+            // What the store needs to contact the customer, deliver and charge.
+            'details' => collect([
+                "{$order->customer_name} · {$order->customer_phone}",
+                collect([$order->address_street, $order->address_number, $order->address_complement, $order->address_neighborhood])
+                    ->filter()->join(', '),
+                $order->payment_method->label()
+                    .($order->change_for_cents ? ' · troco para '.Money::format($order->change_for_cents) : ''),
+            ])->filter()->values(),
             'total' => Money::format($order->total_cents),
+            'action' => $this->action($order),
+            'cancel_label' => match (true) {
+                ! $order->status->canTransitionTo(OrderStatus::Cancelled) => null,
+                $order->status === OrderStatus::Pending => 'Recusar pedido',
+                default => 'Cancelar pedido',
+            },
+        ];
+    }
+
+    /** @return array{status: string, label: string}|null */
+    private function action(Order $order): ?array
+    {
+        $next = $order->nextStatus();
+
+        return $next === null ? null : [
+            'status' => $next->value,
+            'label' => match ($next) {
+                OrderStatus::Confirmed => 'Aceitar',
+                OrderStatus::Preparing => 'Iniciar preparo',
+                OrderStatus::Completed => 'Concluir',
+                default => $next->label(),
+            },
         ];
     }
 }
