@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Enums\OrderStatus;
 use App\Models\Option;
+use App\Models\Order;
 use App\Models\Product;
 use App\Models\Store;
 use Database\Seeders\DatabaseSeeder;
@@ -35,4 +37,20 @@ it('does not use the known password outside the local environment', function () 
     $this->seed(DemoStoreSeeder::class);
 
     expect(Hash::check('password', Store::sole()->owner->password))->toBeFalse();
+});
+
+it('creates demo orders once, only in the local environment', function () {
+    $this->seed(DatabaseSeeder::class);
+    expect(Order::count())->toBe(0);
+
+    app()->detectEnvironment(fn () => 'local');
+    $this->seed(DatabaseSeeder::class);
+    $this->seed(DatabaseSeeder::class);
+
+    // Portuguesa 47 + Grande 12, two sodas 14, delivery 6.
+    expect(Order::orderBy('number')->first())
+        ->total_cents->toBe(7900)
+        ->status->toBe(OrderStatus::OutForDelivery)
+        ->statusHistories->toHaveCount(4)
+        ->and(Order::pluck('number')->all())->toBe([1, 2, 3, 4, 5]);
 });
