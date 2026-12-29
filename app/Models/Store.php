@@ -1,0 +1,124 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models;
+
+use Carbon\CarbonInterface;
+use Database\Factories\StoreFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
+
+/** The tenant. Does NOT use BelongsToStore. */
+class Store extends Model
+{
+    /** @use HasFactory<StoreFactory> */
+    use HasFactory, SoftDeletes;
+
+    public const SLUG_REGEX = '/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/';
+
+    public const RESERVED_SLUGS = [
+        'app', 'www', 'api', 'admin', 'painel', 'mail', 'static', 'cdn', 'suporte', 'ajuda', 'blog',
+    ];
+
+    protected $fillable = [
+        'user_id', 'name', 'slug', 'description', 'whatsapp', 'logo_path', 'cover_path', 'brand_color',
+        'zip_code', 'street', 'number', 'neighborhood', 'city', 'state',
+        'is_open', 'accepts_delivery', 'accepts_pickup', 'min_order_cents',
+        'delivery_time_minutes', 'pickup_time_minutes',
+    ];
+
+    /** @return array<string, string> */
+    protected function casts(): array
+    {
+        return [
+            'is_open' => 'boolean',
+            'accepts_delivery' => 'boolean',
+            'accepts_pickup' => 'boolean',
+        ];
+    }
+
+    /** @return BelongsTo<User, $this> */
+    public function owner(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    /** @return HasMany<BusinessHour, $this> */
+    public function businessHours(): HasMany
+    {
+        return $this->hasMany(BusinessHour::class);
+    }
+
+    /** @return HasMany<Category, $this> */
+    public function categories(): HasMany
+    {
+        return $this->hasMany(Category::class)->orderBy('position');
+    }
+
+    /** @return HasMany<Product, $this> */
+    public function products(): HasMany
+    {
+        return $this->hasMany(Product::class);
+    }
+
+    /** @return HasMany<OptionGroup, $this> */
+    public function optionGroups(): HasMany
+    {
+        return $this->hasMany(OptionGroup::class)->orderBy('position');
+    }
+
+    /** @return HasMany<DeliveryZone, $this> */
+    public function deliveryZones(): HasMany
+    {
+        return $this->hasMany(DeliveryZone::class);
+    }
+
+    /** @return HasMany<Customer, $this> */
+    public function customers(): HasMany
+    {
+        return $this->hasMany(Customer::class);
+    }
+
+    /** @return HasMany<Order, $this> */
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class);
+    }
+
+    /** Manual switch AND inside a business-hours shift (no shifts registered = only the switch counts). */
+    public function isOpenNow(?CarbonInterface $now = null): bool
+    {
+        if (! $this->is_open) {
+            return false;
+        }
+
+        $hours = $this->businessHours;
+
+        if ($hours->isEmpty()) {
+            return true;
+        }
+
+        $now ??= now();
+
+        return $hours->contains(fn (BusinessHour $shift) => $shift->coversInstant($now));
+    }
+
+    /**
+     * Next per-store order number. Call inside the transaction that creates the order,
+     * so the lock lasts until the order is saved.
+     */
+    public function nextOrderNumber(): int
+    {
+        return DB::transaction(function () {
+            $locked = static::query()->whereKey($this->getKey())->lockForUpdate()->firstOrFail();
+            $locked->increment('last_order_number');
+
+            return (int) $locked->last_order_number;
+        });
+    }
+}
