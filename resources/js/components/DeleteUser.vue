@@ -25,22 +25,22 @@ const passwordInput = useTemplateRef('passwordInput');
     <div class="space-y-6">
         <Heading
             variant="small"
-            title="Delete account"
-            description="Delete your account and take your store offline"
+            title="Excluir conta"
+            description="Exclua sua conta e tire sua loja do ar"
         />
         <div
-            class="space-y-4 rounded-lg border border-red-100 bg-red-50 p-4 dark:border-red-200/10 dark:bg-red-700/10"
+            class="space-y-4 rounded-lg border border-line bg-(--danger-bg) p-4"
         >
-            <div class="relative space-y-0.5 text-red-600 dark:text-red-100">
-                <p class="font-medium">Warning</p>
+            <div class="relative space-y-0.5 text-(--danger-ink)">
+                <p class="font-medium">Atenção</p>
                 <p class="text-sm">
-                    Please proceed with caution, this cannot be undone.
+                    Tenha cuidado: esta ação não pode ser desfeita.
                 </p>
             </div>
             <Dialog>
                 <DialogTrigger as-child>
                     <Button variant="destructive" data-test="delete-user-button"
-                        >Delete account</Button
+                        >Excluir conta</Button
                     >
                 </DialogTrigger>
                 <DialogContent>
@@ -56,25 +56,22 @@ const passwordInput = useTemplateRef('passwordInput');
                     >
                         <DialogHeader class="space-y-3">
                             <DialogTitle
-                                >Are you sure you want to delete your
-                                account?</DialogTitle
+                                >Quer mesmo excluir sua conta?</DialogTitle
                             >
                             <DialogDescription>
-                                You will lose access to your account and your
-                                store will go offline. Your data is kept in our
-                                records. Please enter your password to confirm.
+                                Você perde o acesso à conta e sua loja sai do
+                                ar. Seus dados continuam em nossos registros.
+                                Digite sua senha para confirmar.
                             </DialogDescription>
                         </DialogHeader>
 
                         <div class="grid gap-2">
-                            <Label for="password" class="sr-only"
-                                >Password</Label
-                            >
+                            <Label for="password" class="sr-only">Senha</Label>
                             <PasswordInput
                                 id="password"
                                 name="password"
                                 ref="passwordInput"
-                                placeholder="Password"
+                                placeholder="Senha"
                             />
                             <InputError :message="errors.password" />
                         </div>
@@ -90,7 +87,7 @@ const passwordInput = useTemplateRef('passwordInput');
                                         }
                                     "
                                 >
-                                    Cancel
+                                    Cancelar
                                 </Button>
                             </DialogClose>
 
@@ -100,7 +97,7 @@ const passwordInput = useTemplateRef('passwordInput');
                                 :disabled="processing"
                                 data-test="confirm-delete-user-button"
                             >
-                                Delete account
+                                Excluir conta
                             </Button>
                         </DialogFooter>
                     </Form>

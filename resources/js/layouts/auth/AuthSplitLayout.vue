@@ -16,9 +16,9 @@ const benefits = [
 </script>
 
 <template>
-    <!-- Points the shadcn theme at the design system, so ui/* components match in light and dark. -->
+    <!-- The login design uses a larger radius than the panel. -->
     <div
-        class="grid min-h-svh bg-canvas text-ink [--background:var(--canvas)] [--border:var(--line)] [--destructive-foreground:var(--danger-ink)] [--foreground:var(--ink)] [--input:var(--line)] [--muted-foreground:var(--ink-muted)] [--primary-foreground:var(--on-brand)] [--primary:var(--brand)] [--radius:14px] [--ring:var(--focus)] lg:grid-cols-2"
+        class="grid min-h-svh bg-canvas text-ink [--radius:14px] lg:grid-cols-2"
     >
         <main class="flex items-center justify-center px-4 py-12 sm:px-6">
             <div class="flex w-full max-w-105 flex-col gap-6">
