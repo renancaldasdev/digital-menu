@@ -22,14 +22,14 @@ Design system do cardápio digital para delivery: as telas que o cliente usa no 
 
 Uma cor de marca sobre neutros quentes. Os tokens estão em `tokens.json`; as regras de uso:
 
-| Papel | Tokens |
-| --- | --- |
-| Fundo da tela | `canvas` |
-| Cards, campos | `surface` com borda `line` |
-| Texto | `ink`; secundário `ink-muted`; sobre chip `ink-chip` |
+| Papel           | Tokens                                                                            |
+| --------------- | --------------------------------------------------------------------------------- |
+| Fundo da tela   | `canvas`                                                                          |
+| Cards, campos   | `surface` com borda `line`                                                        |
+| Texto           | `ink`; secundário `ink-muted`; sobre chip `ink-chip`                              |
 | Ação e destaque | `brand` com texto `on-brand`; fundo suave `brand-tint` com texto `brand-tint-ink` |
-| Estados | `success-*`, `warning-*`, `info-*`, `danger-*`, sempre o par `-bg` com `-ink` |
-| Foco | `focus`, anel de 3px com 2px de distância |
+| Estados         | `success-*`, `warning-*`, `info-*`, `danger-*`, sempre o par `-bg` com `-ink`     |
+| Foco            | `focus`, anel de 3px com 2px de distância                                         |
 
 `brand` aparece em no máximo uma ação principal por tela, mais a categoria ativa. Nunca use cor sozinha para indicar status: o chip sempre leva texto.
 
@@ -51,13 +51,13 @@ SVG inline, traço de 2 a 2,5px, pontas arredondadas, 18 a 20px, cor `currentCol
 
 ## Componentes
 
-| Componente | Para que serve |
-| --- | --- |
-| `Button` | Botão primário, secundário, de texto, o redondo de adicionar e a barra do carrinho |
-| `Chip` | Informação rápida (tempo, taxa) e status do pedido |
-| `Selectors` | Seletor Entrega/Retirada e pílulas de categoria |
-| `ProductRow` | Linha de produto com descrição, preço, foto e botão de adicionar |
-| `OrderCard` | Card de pedido do painel do lojista |
+| Componente   | Para que serve                                                                     |
+| ------------ | ---------------------------------------------------------------------------------- |
+| `Button`     | Botão primário, secundário, de texto, o redondo de adicionar e a barra do carrinho |
+| `Chip`       | Informação rápida (tempo, taxa) e status do pedido                                 |
+| `Selectors`  | Seletor Entrega/Retirada e pílulas de categoria                                    |
+| `ProductRow` | Linha de produto com descrição, preço, foto e botão de adicionar                   |
+| `OrderCard`  | Card de pedido do painel do lojista                                                |
 
 Cada um tem guia em `components/<Nome>/README.md` e prévia ao vivo.
 
@@ -66,7 +66,10 @@ Cada um tem guia em `components/<Nome>/README.md` e prévia ao vivo.
 Carregue `tokens.css` e depois `components/bundle.css`, mais a fonte:
 
 ```html
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+/>
 <button class="cd-btn cd-btn--primary">Finalizar pedido</button>
 ```
 

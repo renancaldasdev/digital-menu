@@ -1,54 +1,72 @@
 /* GERADO por scripts/build-tokens.mjs a partir de docs/design-system/tokens.json. Não edite à mão. */
-:root{
-  --canvas:#fff8f1;
-  --surface:#ffffff;
-  --line:#eadbcb;
-  --sand:#ebd5be;
-  --sand-soft:#f3e6d6;
-  --chip:#f6ebdd;
-  --ink:#2a1d16;
-  --ink-muted:#6b5a4f;
-  --ink-chip:#5a4638;
-  --brand:#c8401b;
-  --on-brand:#ffffff;
-  --brand-tint:#fbe9dd;
-  --brand-tint-ink:#8a3a1e;
-  --success-bg:#e7f4ea;
-  --success-ink:#1d5c2e;
-  --warning-bg:#fff0cc;
-  --warning-ink:#7a4a00;
-  --info-bg:#e4eefb;
-  --info-ink:#1f4e8c;
-  --danger-bg:#fbe3e0;
-  --danger-ink:#a3261a;
-  --focus:#1f4e8c;
-  --font-sans:"Plus Jakarta Sans", system-ui, sans-serif;
-  --space-1:4px;
-  --space-2:8px;
-  --space-3:12px;
-  --space-4:16px;
-  --space-5:20px;
-  --space-6:24px;
-  --space-8:32px;
-  --space-12:48px;
-  --touch-min:44px;
-  --control-lg:56px;
-  --radius-sm:9px;
-  --radius-md:12px;
-  --radius-lg:14px;
-  --radius-bar:16px;
-  --radius-xl:20px;
-  --radius-pill:999px;
-  --radius-full:50%;
-  --shadow-card:0 1px 2px rgba(42, 29, 22, 0.06);
-  --shadow-sheet:0 -8px 24px rgba(42, 29, 22, 0.12);
+:root {
+    --canvas: #fff8f1;
+    --surface: #ffffff;
+    --line: #eadbcb;
+    --sand: #ebd5be;
+    --sand-soft: #f3e6d6;
+    --chip: #f6ebdd;
+    --ink: #2a1d16;
+    --ink-muted: #6b5a4f;
+    --ink-chip: #5a4638;
+    --brand: #c8401b;
+    --on-brand: #ffffff;
+    --brand-tint: #fbe9dd;
+    --brand-tint-ink: #8a3a1e;
+    --success-bg: #e7f4ea;
+    --success-ink: #1d5c2e;
+    --warning-bg: #fff0cc;
+    --warning-ink: #7a4a00;
+    --info-bg: #e4eefb;
+    --info-ink: #1f4e8c;
+    --danger-bg: #fbe3e0;
+    --danger-ink: #a3261a;
+    --focus: #1f4e8c;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-12: 48px;
+    --touch-min: 44px;
+    --control-lg: 56px;
+    --radius-sm: 9px;
+    --radius-md: 12px;
+    --radius-lg: 14px;
+    --radius-bar: 16px;
+    --radius-xl: 20px;
+    --radius-pill: 999px;
+    --radius-full: 50%;
+    --shadow-card: 0 1px 2px rgba(42, 29, 22, 0.06);
+    --shadow-sheet: 0 -8px 24px rgba(42, 29, 22, 0.12);
 }
-.t-display{font:800 28px/34px var(--font-sans)}
-.t-title-lg{font:800 20px/24px var(--font-sans)}
-.t-title{font:800 18px/24px var(--font-sans)}
-.t-product-name{font:700 16px/22px var(--font-sans)}
-.t-body{font:500 14px/20px var(--font-sans)}
-.t-body-strong{font:700 14px/20px var(--font-sans)}
-.t-caption{font:400 13px/18px var(--font-sans)}
-.t-label{font:600 12.5px/16px var(--font-sans)}
-.t-micro{font:500 11px/14px var(--font-sans)}
+.t-display {
+    font: 800 28px/34px var(--font-sans);
+}
+.t-title-lg {
+    font: 800 20px/24px var(--font-sans);
+}
+.t-title {
+    font: 800 18px/24px var(--font-sans);
+}
+.t-product-name {
+    font: 700 16px/22px var(--font-sans);
+}
+.t-body {
+    font: 500 14px/20px var(--font-sans);
+}
+.t-body-strong {
+    font: 700 14px/20px var(--font-sans);
+}
+.t-caption {
+    font: 400 13px/18px var(--font-sans);
+}
+.t-label {
+    font: 600 12.5px/16px var(--font-sans);
+}
+.t-micro {
+    font: 500 11px/14px var(--font-sans);
+}
