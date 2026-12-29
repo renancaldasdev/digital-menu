@@ -1,0 +1,62 @@
+<!-- @dsCard group="Ações" height=250 subtitle="Primário, secundário, texto, adicionar e barra do carrinho" -->
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            body {
+                margin: 0;
+                padding: 20px;
+                background: var(--canvas);
+                font-family: var(--font-sans);
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+            }
+            .row {
+                display: flex;
+                gap: 12px;
+                align-items: center;
+                flex-wrap: wrap;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="row">
+            <button type="button" class="cd-btn cd-btn--primary">
+                Finalizar pedido</button
+            ><button type="button" class="cd-btn cd-btn--secondary">
+                Continuar comprando</button
+            ><button type="button" class="cd-btn cd-btn--ghost">
+                Esvaziar carrinho</button
+            ><button
+                type="button"
+                class="cd-icon-btn"
+                aria-label="Adicionar Margherita"
+            >
+                <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                >
+                    <path d="M12 5v14M5 12h14" />
+                </svg>
+            </button>
+        </div>
+        <div style="max-width: 360px">
+            <button type="button" class="cd-btn cd-btn--cart">
+                <span class="cd-count">2 itens</span><span>Ver carrinho</span
+                ><span>R$ 78,80</span>
+            </button>
+        </div>
+    </body>
+</html>

@@ -42,6 +42,10 @@ export default defineConfig({
             ],
         },
     },
+    staged: {
+        '*.php': 'vendor/bin/pint',
+        '!(*.php)': 'vp check --fix --no-error-on-unmatched-pattern',
+    },
     lint: {
         ignorePatterns: [
             'vendor/**',

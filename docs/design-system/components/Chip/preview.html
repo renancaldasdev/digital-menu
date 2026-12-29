@@ -1,0 +1,41 @@
+<!-- @dsCard group="Status" height=170 subtitle="Informativo e status do pedido" -->
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            body {
+                margin: 0;
+                padding: 20px;
+                background: var(--canvas);
+                font-family: var(--font-sans);
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+            }
+            .row {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="row">
+            <span class="cd-chip cd-chip--success">Aberto agora</span
+            ><span class="cd-chip">35–45 min</span
+            ><span class="cd-chip">Taxa a partir de R$ 4,00</span>
+        </div>
+        <div class="row">
+            <span class="cd-chip cd-chip--warning">Novo pedido</span
+            ><span class="cd-chip cd-chip--info">Em preparo</span
+            ><span class="cd-chip cd-chip--info">Saiu para entrega</span
+            ><span class="cd-chip cd-chip--success">Entregue</span
+            ><span class="cd-chip cd-chip--danger">Cancelado</span>
+        </div>
+    </body>
+</html>
