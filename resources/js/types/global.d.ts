@@ -20,6 +20,7 @@ declare module '@inertiajs/core' {
             name: string;
             auth: Auth;
             store: {
+                id: number;
                 name: string;
                 menu_url: string;
                 logo_url: string | null;

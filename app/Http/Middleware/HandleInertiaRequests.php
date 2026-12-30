@@ -49,6 +49,7 @@ class HandleInertiaRequests extends Middleware
                 $store = $request->user()?->store;
 
                 return $store ? [
+                    'id' => $store->id,
                     'name' => $store->name,
                     'menu_url' => route('menu', $store->slug),
                     'logo_url' => $store->logo_path ? Storage::disk('public')->url($store->logo_path) : null,

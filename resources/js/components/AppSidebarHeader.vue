@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { usePage } from '@inertiajs/vue3';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
+import NewOrderAlert from '@/components/NewOrderAlert.vue';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import type { BreadcrumbItem } from '@/types';
 
@@ -11,6 +13,8 @@ withDefaults(
         breadcrumbs: () => [],
     },
 );
+
+const page = usePage();
 </script>
 
 <template>
@@ -23,5 +27,10 @@ withDefaults(
                 <Breadcrumbs :breadcrumbs="breadcrumbs" />
             </template>
         </div>
+        <NewOrderAlert
+            v-if="page.props.store"
+            :store-id="page.props.store.id"
+            class="ml-auto"
+        />
     </header>
 </template>
