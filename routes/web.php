@@ -19,6 +19,7 @@ use App\Http\Controllers\OptionGroup\ListOptionGroupsController;
 use App\Http\Controllers\OptionGroup\MoveOptionGroupController;
 use App\Http\Controllers\OptionGroup\UpdateOptionAvailabilityController;
 use App\Http\Controllers\OptionGroup\UpdateOptionGroupController;
+use App\Http\Controllers\Order\CountPendingOrdersController;
 use App\Http\Controllers\Order\UpdateOrderStatusController;
 use App\Http\Controllers\Product\CreateProductController;
 use App\Http\Controllers\Product\DeleteProductController;
@@ -84,6 +85,7 @@ Route::post('register', [RegisteredUserController::class, 'store'])
 
 Route::middleware(['auth', 'verified', 'store.user'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
+    Route::get('orders/pending', CountPendingOrdersController::class)->name('orders.pending');
     Route::patch('orders/{order}', UpdateOrderStatusController::class)->name('orders.update');
     Route::patch('store/status', StoreStatusController::class)->name('store.status');
 

@@ -8,6 +8,7 @@ use App\Enums\FulfillmentType;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentMethod;
 use App\Enums\PaymentStatus;
+use App\Events\OrdersChanged;
 use App\Models\Concerns\BelongsToStore;
 use App\Models\Concerns\HasPublicId;
 use Database\Factories\OrderFactory;
@@ -58,6 +59,7 @@ class Order extends Model
     {
         static::created(function (Order $order) {
             $order->statusHistories()->create(['status' => $order->status]);
+            OrdersChanged::dispatch($order->store_id);
         });
     }
 
@@ -118,6 +120,7 @@ class Order extends Model
 
             $this->update(['status' => $to]);
             $this->statusHistories()->create(['status' => $to, 'reason' => $reason]);
+            OrdersChanged::dispatch($this->store_id);
         });
     }
 }
